@@ -1,0 +1,601 @@
+Pair,Game,Moves first,Moves second,Winner,Reason,Moves,Opening seed
+H1-H2,1,H1,H2,H1,16 endgame steps completed,245,1274945284
+H1-H2,2,H2,H1,draw,move limit reached,300,1274945284
+H1-H2,3,H1,H2,H2,16 endgame steps completed,196,1258164891
+H1-H2,4,H2,H1,H2,16 endgame steps completed,249,1258164891
+H1-H2,5,H1,H2,H1,16 endgame steps completed,219,1241388590
+H1-H2,6,H2,H1,H2,16 endgame steps completed,215,1241388590
+H1-H2,7,H1,H2,draw,move limit reached,300,1224611261
+H1-H2,8,H2,H1,draw,move limit reached,300,1224611261
+H1-H2,9,H1,H2,H1,16 endgame steps completed,217,1342050488
+H1-H2,10,H2,H1,H1,16 endgame steps completed,240,1342050488
+H1-H2,11,H1,H2,H1,16 endgame steps completed,153,1325273167
+H1-H2,12,H2,H1,draw,move limit reached,300,1325273167
+H1-H2,13,H1,H2,draw,move limit reached,300,1308497890
+H1-H2,14,H2,H1,draw,move limit reached,300,1308497890
+H1-H2,15,H1,H2,H2,16 endgame steps completed,226,1291719537
+H1-H2,16,H2,H1,H1,all pieces captured,118,1291719537
+H1-H2,17,H1,H2,draw,move limit reached,300,1409167980
+H1-H2,18,H2,H1,draw,move limit reached,300,1409167980
+H1-H2,19,H1,H2,draw,move limit reached,300,1392391683
+H1-H2,20,H2,H1,draw,move limit reached,300,1392391683
+H1-H2,21,H1,H2,H1,all pieces captured,105,1375613334
+H1-H2,22,H2,H1,draw,move limit reached,300,1375613334
+H1-H2,23,H1,H2,draw,move limit reached,300,1358836005
+H1-H2,24,H2,H1,H1,16 endgame steps completed,194,1358836005
+H1-H2,25,H1,H2,draw,move limit reached,300,1476277280
+H1-H2,26,H2,H1,draw,move limit reached,300,1476277280
+H1-H2,27,H1,H2,H2,all pieces captured,210,1459500983
+H1-H2,28,H2,H1,H2,16 endgame steps completed,199,1459500983
+H1-H2,29,H1,H2,H2,16 endgame steps completed,182,1442722634
+H1-H2,30,H2,H1,draw,move limit reached,300,1442722634
+H1-H2,31,H1,H2,H2,all pieces captured,160,1425948377
+H1-H2,32,H2,H1,draw,move limit reached,300,1425948377
+H1-H2,33,H1,H2,H1,all pieces captured,221,1543378388
+H1-H2,34,H2,H1,draw,move limit reached,300,1543378388
+H1-H2,35,H1,H2,H2,all pieces captured,178,1526601067
+H1-H2,36,H2,H1,draw,move limit reached,300,1526601067
+H1-H2,37,H1,H2,draw,move limit reached,300,1509829886
+H1-H2,38,H2,H1,draw,move limit reached,300,1509829886
+H1-H2,39,H1,H2,H2,all pieces captured,122,1493052557
+H1-H2,40,H2,H1,draw,move limit reached,300,1493052557
+H1-H2,41,H1,H2,draw,move limit reached,300,1610487688
+H1-H2,42,H2,H1,H1,all pieces captured,120,1610487688
+H1-H2,43,H1,H2,draw,move limit reached,300,1593711391
+H1-H2,44,H2,H1,draw,move limit reached,300,1593711391
+H1-H2,45,H1,H2,draw,move limit reached,300,1576935090
+H1-H2,46,H2,H1,H1,16 endgame steps completed,194,1576935090
+H1-H2,47,H1,H2,draw,move limit reached,300,1560156737
+H1-H2,48,H2,H1,draw,move limit reached,300,1560156737
+H1-H2,49,H1,H2,H1,all pieces captured,135,1677617468
+H1-H2,50,H2,H1,H2,16 endgame steps completed,231,1677617468
+H1-H2,51,H1,H2,H1,16 endgame steps completed,173,1660840147
+H1-H2,52,H2,H1,draw,move limit reached,300,1660840147
+H1-H2,53,H1,H2,H2,16 endgame steps completed,182,1644062822
+H1-H2,54,H2,H1,draw,move limit reached,300,1644062822
+H1-H2,55,H1,H2,H1,all pieces captured,269,1627286517
+H1-H2,56,H2,H1,draw,move limit reached,300,1627286517
+H1-H2,57,H1,H2,H1,16 endgame steps completed,261,1744730864
+H1-H2,58,H2,H1,H1,16 endgame steps completed,258,1744730864
+H1-H2,59,H1,H2,H2,16 endgame steps completed,296,1727954567
+H1-H2,60,H2,H1,draw,move limit reached,300,1727954567
+H1-H2,61,H1,H2,draw,move limit reached,300,1711176218
+H1-H2,62,H2,H1,H1,all pieces captured,206,1711176218
+H1-H2,63,H1,H2,H2,16 endgame steps completed,244,1694398889
+H1-H2,64,H2,H1,H1,all pieces captured,190,1694398889
+H1-H2,65,H1,H2,H1,all pieces captured,283,1811836068
+H1-H2,66,H2,H1,draw,move limit reached,300,1811836068
+H1-H2,67,H1,H2,draw,move limit reached,300,1795058747
+H1-H2,68,H2,H1,H1,all pieces captured,264,1795058747
+H1-H2,69,H1,H2,H2,16 endgame steps completed,202,1778281422
+H1-H2,70,H2,H1,draw,move limit reached,300,1778281422
+H1-H2,71,H1,H2,H2,16 endgame steps completed,230,1761503069
+H1-H2,72,H2,H1,H2,16 endgame steps completed,279,1761503069
+H1-H2,73,H1,H2,H2,all pieces captured,292,1878924888
+H1-H2,74,H2,H1,draw,move limit reached,300,1878924888
+H1-H2,75,H1,H2,draw,move limit reached,300,1862147567
+H1-H2,76,H2,H1,H2,16 endgame steps completed,205,1862147567
+H1-H2,77,H1,H2,draw,move limit reached,300,1845388674
+H1-H2,78,H2,H1,H1,all pieces captured,188,1845388674
+H1-H2,79,H1,H2,draw,move limit reached,300,1828611345
+H1-H2,80,H2,H1,H2,16 endgame steps completed,237,1828611345
+H1-H2,81,H1,H2,H2,16 endgame steps completed,258,1946034188
+H1-H2,82,H2,H1,draw,move limit reached,300,1946034188
+H1-H2,83,H1,H2,H1,16 endgame steps completed,235,1929257891
+H1-H2,84,H2,H1,H1,all pieces captured,230,1929257891
+H1-H2,85,H1,H2,draw,move limit reached,300,1912481590
+H1-H2,86,H2,H1,H2,16 endgame steps completed,183,1912481590
+H1-H2,87,H1,H2,H2,16 endgame steps completed,300,1895703237
+H1-H2,88,H2,H1,draw,move limit reached,300,1895703237
+H1-H2,89,H1,H2,H1,16 endgame steps completed,227,2013143488
+H1-H2,90,H2,H1,draw,move limit reached,300,2013143488
+H1-H2,91,H1,H2,draw,move limit reached,300,1996366167
+H1-H2,92,H2,H1,H2,16 endgame steps completed,221,1996366167
+H1-H2,93,H1,H2,draw,move limit reached,300,1979588842
+H1-H2,94,H2,H1,draw,move limit reached,300,1979588842
+H1-H2,95,H1,H2,draw,move limit reached,300,1962811513
+H1-H2,96,H2,H1,H1,all pieces captured,222,1962811513
+H1-H2,97,H1,H2,draw,move limit reached,300,2080252788
+H1-H2,98,H2,H1,H1,all pieces captured,206,2080252788
+H1-H2,99,H1,H2,H2,16 endgame steps completed,278,2063476491
+H1-H2,100,H2,H1,draw,move limit reached,300,2063476491
+H1-H3,1,H1,H3,H3,16 endgame steps completed,250,1175635668
+H1-H3,2,H3,H1,draw,move limit reached,300,1175635668
+H1-H3,3,H1,H3,draw,move limit reached,300,1192411815
+H1-H3,4,H3,H1,draw,move limit reached,300,1192411815
+H1-H3,5,H1,H3,draw,move limit reached,300,1209196082
+H1-H3,6,H3,H1,H3,all pieces captured,227,1209196082
+H1-H3,7,H1,H3,H3,all pieces captured,234,1225973133
+H1-H3,8,H3,H1,draw,move limit reached,300,1225973133
+H1-H3,9,H1,H3,draw,move limit reached,300,1242744088
+H1-H3,10,H3,H1,H3,all pieces captured,155,1242744088
+H1-H3,11,H1,H3,H3,16 endgame steps completed,212,1259521259
+H1-H3,12,H3,H1,H3,all pieces captured,201,1259521259
+H1-H3,13,H1,H3,H1,all pieces captured,291,1276300358
+H1-H3,14,H3,H1,H1,16 endgame steps completed,234,1276300358
+H1-H3,15,H1,H3,draw,move limit reached,300,1293078481
+H1-H3,16,H3,H1,H1,16 endgame steps completed,250,1293078481
+H1-H3,17,H1,H3,draw,move limit reached,300,1309854636
+H1-H3,18,H3,H1,draw,move limit reached,300,1309854636
+H1-H3,19,H1,H3,draw,move limit reached,300,1326630719
+H1-H3,20,H3,H1,draw,move limit reached,300,1326630719
+H1-H3,21,H1,H3,draw,move limit reached,300,1343421066
+H1-H3,22,H3,H1,H3,all pieces captured,187,1343421066
+H1-H3,23,H1,H3,draw,move limit reached,300,1360199269
+H1-H3,24,H3,H1,H3,16 endgame steps completed,233,1360199269
+H1-H3,25,H1,H3,H3,all pieces captured,160,1376975344
+H1-H3,26,H3,H1,H3,16 endgame steps completed,189,1376975344
+H1-H3,27,H1,H3,draw,move limit reached,300,1393752387
+H1-H3,28,H3,H1,H3,all pieces captured,241,1393752387
+H1-H3,29,H1,H3,H3,all pieces captured,130,1410517214
+H1-H3,30,H3,H1,draw,move limit reached,300,1410517214
+H1-H3,31,H1,H3,H3,all pieces captured,184,1427294377
+H1-H3,32,H3,H1,H3,all pieces captured,255,1427294377
+H1-H3,33,H1,H3,H3,16 endgame steps completed,296,907173348
+H1-H3,34,H3,H1,H3,all pieces captured,219,907173348
+H1-H3,35,H1,H3,H1,16 endgame steps completed,149,923950455
+H1-H3,36,H3,H1,H3,all pieces captured,259,923950455
+H1-H3,37,H1,H3,draw,move limit reached,300,940721346
+H1-H3,38,H3,H1,H3,16 endgame steps completed,197,940721346
+H1-H3,39,H1,H3,H3,16 endgame steps completed,174,957498461
+H1-H3,40,H3,H1,H3,16 endgame steps completed,291,957498461
+H1-H3,41,H1,H3,H3,16 endgame steps completed,292,974277672
+H1-H3,42,H3,H1,H3,all pieces captured,229,974277672
+H1-H3,43,H1,H3,H3,all pieces captured,200,991055803
+H1-H3,44,H3,H1,H3,all pieces captured,115,991055803
+H1-H3,45,H1,H3,H1,16 endgame steps completed,275,1007829782
+H1-H3,46,H3,H1,H3,all pieces captured,145,1007829782
+H1-H3,47,H1,H3,H1,16 endgame steps completed,239,1024607969
+H1-H3,48,H3,H1,draw,move limit reached,300,1024607969
+H1-H3,49,H1,H3,draw,move limit reached,300,1041384060
+H1-H3,50,H3,H1,H3,all pieces captured,179,1041384060
+H1-H3,51,H1,H3,draw,move limit reached,300,1058161103
+H1-H3,52,H3,H1,draw,move limit reached,300,1058161103
+H1-H3,53,H1,H3,draw,move limit reached,300,1074970970
+H1-H3,54,H3,H1,draw,move limit reached,300,1074970970
+H1-H3,55,H1,H3,draw,move limit reached,300,1091748149
+H1-H3,56,H3,H1,H3,16 endgame steps completed,229,1091748149
+H1-H3,57,H1,H3,draw,move limit reached,300,1108525184
+H1-H3,58,H3,H1,draw,move limit reached,300,1108525184
+H1-H3,59,H1,H3,draw,move limit reached,300,1125302291
+H1-H3,60,H3,H1,H3,all pieces captured,247,1125302291
+H1-H3,61,H1,H3,draw,move limit reached,300,1142083566
+H1-H3,62,H3,H1,draw,move limit reached,300,1142083566
+H1-H3,63,H1,H3,H1,16 endgame steps completed,245,1158857593
+H1-H3,64,H3,H1,H3,all pieces captured,209,1158857593
+H1-H3,65,H1,H3,H3,all pieces captured,214,1712501108
+H1-H3,66,H3,H1,draw,move limit reached,300,1712501108
+H1-H3,67,H1,H3,H3,16 endgame steps completed,234,1729278151
+H1-H3,68,H3,H1,draw,move limit reached,300,1729278151
+H1-H3,69,H1,H3,draw,move limit reached,300,1746030675
+H1-H3,70,H3,H1,H3,16 endgame steps completed,203,1746030675
+H1-H3,71,H1,H3,H3,16 endgame steps completed,174,1762807852
+H1-H3,72,H3,H1,H3,16 endgame steps completed,275,1762807852
+H1-H3,73,H1,H3,H3,16 endgame steps completed,288,1779587001
+H1-H3,74,H3,H1,H1,16 endgame steps completed,220,1779587001
+H1-H3,75,H1,H3,draw,move limit reached,300,1796363018
+H1-H3,76,H3,H1,H3,all pieces captured,227,1796363018
+H1-H3,77,H1,H3,draw,move limit reached,300,1813143271
+H1-H3,78,H3,H1,H3,16 endgame steps completed,147,1813143271
+H1-H3,79,H1,H3,draw,move limit reached,300,1829917296
+H1-H3,80,H3,H1,draw,move limit reached,300,1829917296
+H1-H3,81,H1,H3,H3,16 endgame steps completed,252,1846695373
+H1-H3,82,H3,H1,H3,16 endgame steps completed,209,1846695373
+H1-H3,83,H1,H3,H3,16 endgame steps completed,236,1863472478
+H1-H3,84,H3,H1,H3,all pieces captured,245,1863472478
+H1-H3,85,H1,H3,draw,move limit reached,300,1880255787
+H1-H3,86,H3,H1,H3,all pieces captured,149,1880255787
+H1-H3,87,H1,H3,draw,move limit reached,300,1897032836
+H1-H3,88,H3,H1,draw,move limit reached,300,1897032836
+H1-H3,89,H1,H3,H3,all pieces captured,212,1913811985
+H1-H3,90,H3,H1,H3,16 endgame steps completed,223,1913811985
+H1-H3,91,H1,H3,draw,move limit reached,300,1930590178
+H1-H3,92,H3,H1,H3,16 endgame steps completed,271,1930590178
+H1-H3,93,H1,H3,draw,move limit reached,300,1947368319
+H1-H3,94,H3,H1,draw,move limit reached,300,1947368319
+H1-H3,95,H1,H3,draw,move limit reached,300,1964146376
+H1-H3,96,H3,H1,draw,move limit reached,300,1964146376
+H1-H3,97,H1,H3,draw,move limit reached,300,1444071428
+H1-H3,98,H3,H1,H3,all pieces captured,189,1444071428
+H1-H3,99,H1,H3,draw,move limit reached,300,1460849559
+H1-H3,100,H3,H1,H3,all pieces captured,233,1460849559
+H1-H4,1,H1,H4,draw,move limit reached,300,1476158194
+H1-H4,2,H4,H1,draw,move limit reached,300,1476158194
+H1-H4,3,H1,H4,draw,move limit reached,300,1459381889
+H1-H4,4,H4,H1,H4,all pieces captured,127,1459381889
+H1-H4,5,H1,H4,H4,16 endgame steps completed,202,1509712840
+H1-H4,6,H4,H1,draw,move limit reached,300,1509712840
+H1-H4,7,H1,H4,H4,all pieces captured,144,1492942695
+H1-H4,8,H4,H1,draw,move limit reached,300,1492942695
+H1-H4,9,H1,H4,H4,16 endgame steps completed,220,1543267502
+H1-H4,10,H4,H1,H4,all pieces captured,115,1543267502
+H1-H4,11,H1,H4,H4,all pieces captured,100,1526490173
+H1-H4,12,H4,H1,H4,all pieces captured,123,1526490173
+H1-H4,13,H1,H4,H4,all pieces captured,180,1576824196
+H1-H4,14,H4,H1,H4,all pieces captured,159,1576824196
+H1-H4,15,H1,H4,H4,16 endgame steps completed,212,1560046867
+H1-H4,16,H4,H1,H4,all pieces captured,141,1560046867
+H1-H4,17,H1,H4,H4,all pieces captured,166,1341939594
+H1-H4,18,H4,H1,H4,all pieces captured,145,1341939594
+H1-H4,19,H1,H4,H4,all pieces captured,206,1325146905
+H1-H4,20,H4,H1,H4,all pieces captured,107,1325146905
+H1-H4,21,H1,H4,H4,all pieces captured,114,1375494240
+H1-H4,22,H4,H1,draw,move limit reached,300,1375494240
+H1-H4,23,H1,H4,draw,move limit reached,300,1358717951
+H1-H4,24,H4,H1,draw,move limit reached,300,1358717951
+H1-H4,25,H1,H4,H4,16 endgame steps completed,122,1409048902
+H1-H4,26,H4,H1,H4,all pieces captured,181,1409048902
+H1-H4,27,H1,H4,H4,all pieces captured,76,1392271573
+H1-H4,28,H4,H1,H4,all pieces captured,159,1392271573
+H1-H4,29,H1,H4,H4,all pieces captured,92,1442603548
+H1-H4,30,H4,H1,draw,move limit reached,300,1442603548
+H1-H4,31,H1,H4,H4,all pieces captured,126,1425826219
+H1-H4,32,H4,H1,H4,16 endgame steps completed,173,1425826219
+H1-H4,33,H1,H4,draw,move limit reached,300,1744579010
+H1-H4,34,H4,H1,draw,move limit reached,300,1744579010
+H1-H4,35,H1,H4,draw,move limit reached,300,1727801681
+H1-H4,36,H4,H1,H4,all pieces captured,237,1727801681
+H1-H4,37,H1,H4,H4,all pieces captured,186,1778137752
+H1-H4,38,H4,H1,H4,all pieces captured,147,1778137752
+H1-H4,39,H1,H4,draw,move limit reached,300,1761359415
+H1-H4,40,H4,H1,draw,move limit reached,300,1761359415
+H1-H4,41,H1,H4,draw,move limit reached,300,1811692414
+H1-H4,42,H4,H1,H4,16 endgame steps completed,153,1811692414
+H1-H4,43,H1,H4,draw,move limit reached,300,1794916109
+H1-H4,44,H4,H1,draw,move limit reached,300,1794916109
+H1-H4,45,H1,H4,H4,16 endgame steps completed,248,1845245012
+H1-H4,46,H4,H1,draw,move limit reached,300,1845245012
+H1-H4,47,H1,H4,H4,16 endgame steps completed,186,1828468707
+H1-H4,48,H4,H1,H4,16 endgame steps completed,153,1828468707
+H1-H4,49,H1,H4,H4,all pieces captured,158,1610376794
+H1-H4,50,H4,H1,draw,move limit reached,300,1610376794
+H1-H4,51,H1,H4,draw,move limit reached,300,1593599465
+H1-H4,52,H4,H1,H4,all pieces captured,145,1593599465
+H1-H4,53,H1,H4,H4,all pieces captured,166,1643913008
+H1-H4,54,H4,H1,draw,move limit reached,300,1643913008
+H1-H4,55,H1,H4,H4,all pieces captured,146,1627134671
+H1-H4,56,H4,H1,H4,all pieces captured,129,1627134671
+H1-H4,57,H1,H4,H4,all pieces captured,134,1677465622
+H1-H4,58,H4,H1,draw,move limit reached,300,1677465622
+H1-H4,59,H1,H4,draw,move limit reached,300,1660689317
+H1-H4,60,H4,H1,H4,all pieces captured,145,1660689317
+H1-H4,61,H1,H4,H4,all pieces captured,122,1711024364
+H1-H4,62,H4,H1,H4,all pieces captured,113,1711024364
+H1-H4,63,H1,H4,H4,all pieces captured,152,1694247035
+H1-H4,64,H4,H1,H4,all pieces captured,163,1694247035
+H1-H4,65,H1,H4,H4,all pieces captured,108,939324754
+H1-H4,66,H4,H1,H4,all pieces captured,95,939324754
+H1-H4,67,H1,H4,H4,all pieces captured,152,922547425
+H1-H4,68,H4,H1,H4,all pieces captured,147,922547425
+H1-H4,69,H1,H4,draw,move limit reached,300,972877352
+H1-H4,70,H4,H1,draw,move limit reached,300,972877352
+H1-H4,71,H1,H4,H4,all pieces captured,176,956100039
+H1-H4,72,H4,H1,H4,all pieces captured,145,956100039
+H1-H4,73,H1,H4,draw,move limit reached,300,1006425870
+H1-H4,74,H4,H1,H4,all pieces captured,143,1006425870
+H1-H4,75,H1,H4,H4,all pieces captured,110,989653661
+H1-H4,76,H4,H1,H4,all pieces captured,125,989653661
+H1-H4,77,H1,H4,H4,all pieces captured,156,1039982564
+H1-H4,78,H4,H1,H4,all pieces captured,161,1039982564
+H1-H4,79,H1,H4,draw,move limit reached,300,1023204211
+H1-H4,80,H4,H1,H4,all pieces captured,127,1023204211
+H1-H4,81,H1,H4,H4,all pieces captured,102,805097962
+H1-H4,82,H4,H1,H4,all pieces captured,119,805097962
+H1-H4,83,H1,H4,draw,move limit reached,300,788320633
+H1-H4,84,H4,H1,draw,move limit reached,300,788320633
+H1-H4,85,H1,H4,H4,all pieces captured,124,838660800
+H1-H4,86,H4,H1,H4,all pieces captured,129,838660800
+H1-H4,87,H1,H4,H4,all pieces captured,134,821882463
+H1-H4,88,H4,H1,draw,move limit reached,300,821882463
+H1-H4,89,H1,H4,H4,all pieces captured,132,872215462
+H1-H4,90,H4,H1,H4,all pieces captured,91,872215462
+H1-H4,91,H1,H4,H4,all pieces captured,162,855439157
+H1-H4,92,H4,H1,H4,all pieces captured,143,855439157
+H1-H4,93,H1,H4,H4,16 endgame steps completed,164,905772156
+H1-H4,94,H4,H1,H4,16 endgame steps completed,283,905772156
+H1-H4,95,H1,H4,H4,16 endgame steps completed,144,888994827
+H1-H4,96,H4,H1,H4,all pieces captured,103,888994827
+H1-H4,97,H1,H4,draw,move limit reached,300,1207712802
+H1-H4,98,H4,H1,H4,16 endgame steps completed,175,1207712802
+H1-H4,99,H1,H4,H4,all pieces captured,110,1190936497
+H1-H4,100,H4,H1,H4,all pieces captured,115,1190936497
+H2-H3,1,H2,H3,draw,move limit reached,300,1510258578
+H2-H3,2,H3,H2,draw,move limit reached,300,1510258578
+H2-H3,3,H2,H3,draw,move limit reached,300,1527034661
+H2-H3,4,H3,H2,draw,move limit reached,300,1527034661
+H2-H3,5,H2,H3,H3,all pieces captured,132,1476702332
+H2-H3,6,H3,H2,H3,all pieces captured,215,1476702332
+H2-H3,7,H2,H3,draw,move limit reached,300,1493479439
+H2-H3,8,H3,H2,H3,16 endgame steps completed,175,1493479439
+H2-H3,9,H2,H3,draw,move limit reached,300,1443057993
+H2-H3,10,H3,H2,draw,move limit reached,300,1443057993
+H2-H3,11,H2,H3,draw,move limit reached,300,1459835110
+H2-H3,12,H3,H2,draw,move limit reached,300,1459835110
+H2-H3,13,H2,H3,draw,move limit reached,300,1409503791
+H2-H3,14,H3,H2,draw,move limit reached,300,1409503791
+H2-H3,15,H2,H3,H3,all pieces captured,140,1426280892
+H2-H3,16,H3,H2,draw,move limit reached,300,1426280892
+H2-H3,17,H2,H3,draw,move limit reached,300,1375949573
+H2-H3,18,H3,H2,draw,move limit reached,300,1375949573
+H2-H3,19,H2,H3,draw,move limit reached,300,1392729746
+H2-H3,20,H3,H2,draw,move limit reached,300,1392729746
+H2-H3,21,H2,H3,draw,move limit reached,300,1342395355
+H2-H3,22,H3,H2,draw,move limit reached,300,1342395355
+H2-H3,23,H2,H3,draw,move limit reached,300,1359173480
+H2-H3,24,H3,H2,draw,move limit reached,300,1359173480
+H2-H3,25,H2,H3,draw,move limit reached,300,1308847281
+H2-H3,26,H3,H2,draw,move limit reached,300,1308847281
+H2-H3,27,H2,H3,draw,move limit reached,300,1325624398
+H2-H3,28,H3,H2,draw,move limit reached,300,1325624398
+H2-H3,29,H2,H3,H2,16 endgame steps completed,287,1275295127
+H2-H3,30,H3,H2,H3,all pieces captured,195,1275295127
+H2-H3,31,H2,H3,draw,move limit reached,300,1292072228
+H2-H3,32,H3,H2,H3,all pieces captured,169,1292072228
+H2-H3,33,H2,H3,draw,move limit reached,300,1241742957
+H2-H3,34,H3,H2,H3,16 endgame steps completed,207,1241742957
+H2-H3,35,H2,H3,draw,move limit reached,300,1258520058
+H2-H3,36,H3,H2,draw,move limit reached,300,1258520058
+H2-H3,37,H2,H3,draw,move limit reached,300,1208186691
+H2-H3,38,H3,H2,H3,all pieces captured,127,1208186691
+H2-H3,39,H2,H3,draw,move limit reached,300,1224964816
+H2-H3,40,H3,H2,H2,all pieces captured,136,1224964816
+H2-H3,41,H2,H3,H3,all pieces captured,236,1174628377
+H2-H3,42,H3,H2,H3,all pieces captured,167,1174628377
+H2-H3,43,H2,H3,draw,move limit reached,300,1191406518
+H2-H3,44,H3,H2,H3,all pieces captured,187,1191406518
+H2-H3,45,H2,H3,H3,all pieces captured,94,1141074175
+H2-H3,46,H3,H2,draw,move limit reached,300,1141074175
+H2-H3,47,H2,H3,H3,16 endgame steps completed,164,1157851276
+H2-H3,48,H3,H2,draw,move limit reached,300,1157851276
+H2-H3,49,H2,H3,draw,move limit reached,300,1107515861
+H2-H3,50,H3,H2,draw,move limit reached,300,1107515861
+H2-H3,51,H2,H3,draw,move limit reached,300,1124292962
+H2-H3,52,H3,H2,draw,move limit reached,300,1124292962
+H2-H3,53,H2,H3,H3,all pieces captured,130,1073961643
+H2-H3,54,H3,H2,draw,move limit reached,300,1073961643
+H2-H3,55,H2,H3,draw,move limit reached,300,1090739768
+H2-H3,56,H3,H2,draw,move limit reached,300,1090739768
+H2-H3,57,H2,H3,draw,move limit reached,300,1040427905
+H2-H3,58,H3,H2,draw,move limit reached,300,1040427905
+H2-H3,59,H2,H3,draw,move limit reached,300,1057203998
+H2-H3,60,H3,H2,draw,move limit reached,300,1057203998
+H2-H3,61,H2,H3,draw,move limit reached,300,1006873703
+H2-H3,62,H3,H2,draw,move limit reached,300,1006873703
+H2-H3,63,H2,H3,draw,move limit reached,300,1023651828
+H2-H3,64,H3,H2,draw,move limit reached,300,1023651828
+H2-H3,65,H2,H3,draw,move limit reached,300,973317437
+H2-H3,66,H3,H2,draw,move limit reached,300,973317437
+H2-H3,67,H2,H3,H2,16 endgame steps completed,167,990094538
+H2-H3,68,H3,H2,draw,move limit reached,300,990094538
+H2-H3,69,H2,H3,draw,move limit reached,300,939769363
+H2-H3,70,H3,H2,draw,move limit reached,300,939769363
+H2-H3,71,H2,H3,draw,move limit reached,300,956546464
+H2-H3,72,H3,H2,draw,move limit reached,300,956546464
+H2-H3,73,H2,H3,draw,move limit reached,300,906209001
+H2-H3,74,H3,H2,draw,move limit reached,300,906209001
+H2-H3,75,H2,H3,draw,move limit reached,300,922985094
+H2-H3,76,H3,H2,draw,move limit reached,300,922985094
+H2-H3,77,H2,H3,H3,all pieces captured,138,872656847
+H2-H3,78,H3,H2,draw,move limit reached,300,872656847
+H2-H3,79,H2,H3,draw,move limit reached,300,889430876
+H2-H3,80,H3,H2,draw,move limit reached,300,889430876
+H2-H3,81,H2,H3,draw,move limit reached,300,839098533
+H2-H3,82,H3,H2,H3,all pieces captured,181,839098533
+H2-H3,83,H2,H3,draw,move limit reached,300,855875634
+H2-H3,84,H3,H2,draw,move limit reached,300,855875634
+H2-H3,85,H2,H3,draw,move limit reached,300,805544315
+H2-H3,86,H3,H2,draw,move limit reached,300,805544315
+H2-H3,87,H2,H3,H3,all pieces captured,204,822321416
+H2-H3,88,H3,H2,draw,move limit reached,300,822321416
+H2-H3,89,H2,H3,draw,move limit reached,300,772006481
+H2-H3,90,H3,H2,draw,move limit reached,300,772006481
+H2-H3,91,H2,H3,draw,move limit reached,300,788783598
+H2-H3,92,H3,H2,draw,move limit reached,300,788783598
+H2-H3,93,H2,H3,draw,move limit reached,300,738452279
+H2-H3,94,H3,H2,draw,move limit reached,300,738452279
+H2-H3,95,H2,H3,draw,move limit reached,300,755230404
+H2-H3,96,H3,H2,H3,all pieces captured,99,755230404
+H2-H3,97,H2,H3,draw,move limit reached,300,704900109
+H2-H3,98,H3,H2,draw,move limit reached,300,704900109
+H2-H3,99,H2,H3,draw,move limit reached,300,721678234
+H2-H3,100,H3,H2,draw,move limit reached,300,721678234
+H2-H4,1,H2,H4,H4,all pieces captured,100,1543509196
+H2-H4,2,H4,H2,H4,all pieces captured,129,1543509196
+H2-H4,3,H2,H4,H4,all pieces captured,140,1526734139
+H2-H4,4,H4,H2,H4,all pieces captured,105,1526734139
+H2-H4,5,H2,H4,H4,all pieces captured,168,1509957030
+H2-H4,6,H4,H2,draw,move limit reached,300,1509957030
+H2-H4,7,H2,H4,draw,move limit reached,300,1493178901
+H2-H4,8,H4,H2,H4,all pieces captured,129,1493178901
+H2-H4,9,H2,H4,draw,move limit reached,300,1476400768
+H2-H4,10,H4,H2,H4,all pieces captured,155,1476400768
+H2-H4,11,H2,H4,H4,all pieces captured,106,1459620591
+H2-H4,12,H4,H2,H4,all pieces captured,93,1459620591
+H2-H4,13,H2,H4,H4,all pieces captured,118,1442844506
+H2-H4,14,H4,H2,draw,move limit reached,300,1442844506
+H2-H4,15,H2,H4,H4,all pieces captured,106,1426066377
+H2-H4,16,H4,H2,H4,16 endgame steps completed,179,1426066377
+H2-H4,17,H2,H4,H4,all pieces captured,118,1409288244
+H2-H4,18,H4,H2,H4,all pieces captured,139,1409288244
+H2-H4,19,H2,H4,H4,all pieces captured,104,1392523427
+H2-H4,20,H4,H2,H4,all pieces captured,129,1392523427
+H2-H4,21,H2,H4,H4,all pieces captured,106,1375746318
+H2-H4,22,H4,H2,H4,all pieces captured,143,1375746318
+H2-H4,23,H2,H4,H4,all pieces captured,82,1358969213
+H2-H4,24,H4,H2,draw,move limit reached,300,1358969213
+H2-H4,25,H2,H4,draw,move limit reached,300,1342192104
+H2-H4,26,H4,H2,H4,all pieces captured,153,1342192104
+H2-H4,27,H2,H4,H4,all pieces captured,134,1325401687
+H2-H4,28,H4,H2,H4,all pieces captured,103,1325401687
+H2-H4,29,H2,H4,H4,all pieces captured,144,1308625602
+H2-H4,30,H4,H2,H4,all pieces captured,101,1308625602
+H2-H4,31,H2,H4,H4,all pieces captured,126,1291849521
+H2-H4,32,H4,H2,H4,all pieces captured,71,1291849521
+H2-H4,33,H2,H4,H4,all pieces captured,114,1275071388
+H2-H4,34,H4,H2,draw,move limit reached,300,1275071388
+H2-H4,35,H2,H4,draw,move limit reached,300,1258292235
+H2-H4,36,H4,H2,H4,all pieces captured,97,1258292235
+H2-H4,37,H2,H4,draw,move limit reached,300,1241515126
+H2-H4,38,H4,H2,H4,all pieces captured,185,1241515126
+H2-H4,39,H2,H4,H4,all pieces captured,90,1224744165
+H2-H4,40,H4,H2,H4,16 endgame steps completed,183,1224744165
+H2-H4,41,H2,H4,draw,move limit reached,300,1207967056
+H2-H4,42,H4,H2,draw,move limit reached,300,1207967056
+H2-H4,43,H2,H4,H4,all pieces captured,122,1191183807
+H2-H4,44,H4,H2,H4,all pieces captured,143,1191183807
+H2-H4,45,H2,H4,H4,all pieces captured,136,1174406698
+H2-H4,46,H4,H2,H4,all pieces captured,97,1174406698
+H2-H4,47,H2,H4,H4,16 endgame steps completed,124,1157628569
+H2-H4,48,H4,H2,draw,move limit reached,300,1157628569
+H2-H4,49,H2,H4,H4,16 endgame steps completed,106,1140854532
+H2-H4,50,H4,H2,draw,move limit reached,300,1140854532
+H2-H4,51,H2,H4,H4,16 endgame steps completed,124,1124074355
+H2-H4,52,H4,H2,draw,move limit reached,300,1124074355
+H2-H4,53,H2,H4,H4,all pieces captured,120,1107298270
+H2-H4,54,H4,H2,draw,move limit reached,300,1107298270
+H2-H4,55,H2,H4,draw,move limit reached,300,1090519117
+H2-H4,56,H4,H2,H4,all pieces captured,149,1090519117
+H2-H4,57,H2,H4,draw,move limit reached,300,1073742008
+H2-H4,58,H4,H2,H4,all pieces captured,123,1073742008
+H2-H4,59,H2,H4,H4,all pieces captured,136,1056964902
+H2-H4,60,H4,H2,H4,all pieces captured,121,1056964902
+H2-H4,61,H2,H4,draw,move limit reached,300,1040187795
+H2-H4,62,H4,H2,draw,move limit reached,300,1040187795
+H2-H4,63,H2,H4,draw,move limit reached,300,1023411712
+H2-H4,64,H4,H2,H4,all pieces captured,145,1023411712
+H2-H4,65,H2,H4,H4,16 endgame steps completed,148,2080384812
+H2-H4,66,H4,H2,draw,move limit reached,300,2080384812
+H2-H4,67,H2,H4,H4,all pieces captured,102,2063608731
+H2-H4,68,H4,H2,draw,move limit reached,300,2063608731
+H2-H4,69,H2,H4,H4,all pieces captured,120,2046830598
+H2-H4,70,H4,H2,H4,16 endgame steps completed,131,2046830598
+H2-H4,71,H2,H4,draw,move limit reached,300,2030053493
+H2-H4,72,H4,H2,H4,all pieces captured,127,2030053493
+H2-H4,73,H2,H4,draw,move limit reached,300,2013276384
+H2-H4,74,H4,H2,draw,move limit reached,300,2013276384
+H2-H4,75,H2,H4,draw,move limit reached,300,1996503375
+H2-H4,76,H4,H2,H4,all pieces captured,165,1996503375
+H2-H4,77,H2,H4,H4,all pieces captured,90,1979726266
+H2-H4,78,H4,H2,H4,16 endgame steps completed,123,1979726266
+H2-H4,79,H2,H4,H4,all pieces captured,100,1962950185
+H2-H4,80,H4,H2,H4,all pieces captured,111,1962950185
+H2-H4,81,H2,H4,H4,all pieces captured,140,1946172052
+H2-H4,82,H4,H2,draw,move limit reached,300,1946172052
+H2-H4,83,H2,H4,H4,all pieces captured,124,1929393923
+H2-H4,84,H4,H2,H4,all pieces captured,125,1929393923
+H2-H4,85,H2,H4,H4,all pieces captured,132,1912613742
+H2-H4,86,H4,H2,draw,move limit reached,300,1912613742
+H2-H4,87,H2,H4,draw,move limit reached,300,1895837661
+H2-H4,88,H4,H2,H4,all pieces captured,147,1895837661
+H2-H4,89,H2,H4,H4,all pieces captured,182,1879059528
+H2-H4,90,H4,H2,draw,move limit reached,300,1879059528
+H2-H4,91,H2,H4,H4,all pieces captured,98,1862276279
+H2-H4,92,H4,H2,H4,all pieces captured,99,1862276279
+H2-H4,93,H2,H4,H4,all pieces captured,160,1845499170
+H2-H4,94,H4,H2,H4,all pieces captured,137,1845499170
+H2-H4,95,H2,H4,H4,all pieces captured,118,1828724113
+H2-H4,96,H4,H2,H4,all pieces captured,111,1828724113
+H2-H4,97,H2,H4,H4,all pieces captured,88,1811947004
+H2-H4,98,H4,H2,H4,all pieces captured,131,1811947004
+H2-H4,99,H2,H4,draw,move limit reached,300,1795166827
+H2-H4,100,H4,H2,H4,all pieces captured,99,1795166827
+H3-H4,1,H3,H4,draw,move limit reached,300,1452064732
+H3-H4,2,H4,H3,draw,move limit reached,300,1452064732
+H3-H4,3,H3,H4,draw,move limit reached,300,1468840783
+H3-H4,4,H4,H3,draw,move limit reached,300,1468840783
+H3-H4,5,H3,H4,draw,move limit reached,300,1485612274
+H3-H4,6,H4,H3,H4,all pieces captured,141,1485612274
+H3-H4,7,H3,H4,draw,move limit reached,300,1502389349
+H3-H4,8,H4,H3,draw,move limit reached,300,1502389349
+H3-H4,9,H3,H4,draw,move limit reached,300,1384950112
+H3-H4,10,H4,H3,draw,move limit reached,300,1384950112
+H3-H4,11,H3,H4,H4,all pieces captured,168,1401727251
+H3-H4,12,H4,H3,draw,move limit reached,300,1401727251
+H3-H4,13,H3,H4,H4,all pieces captured,140,1418503814
+H3-H4,14,H4,H3,draw,move limit reached,300,1418503814
+H3-H4,15,H3,H4,draw,move limit reached,300,1435286057
+H3-H4,16,H4,H3,H4,all pieces captured,107,1435286057
+H3-H4,17,H3,H4,draw,move limit reached,300,1317837620
+H3-H4,18,H4,H3,draw,move limit reached,300,1317837620
+H3-H4,19,H3,H4,draw,move limit reached,300,1334614183
+H3-H4,20,H4,H3,H4,all pieces captured,161,1334614183
+H3-H4,21,H3,H4,draw,move limit reached,300,1351395402
+H3-H4,22,H4,H3,draw,move limit reached,300,1351395402
+H3-H4,23,H3,H4,H4,16 endgame steps completed,246,1368173053
+H3-H4,24,H4,H3,draw,move limit reached,300,1368173053
+H3-H4,25,H3,H4,H4,all pieces captured,120,1250650871
+H3-H4,26,H4,H3,draw,move limit reached,300,1250650871
+H3-H4,27,H3,H4,draw,move limit reached,300,1267504747
+H3-H4,28,H4,H3,draw,move limit reached,300,1267504747
+H3-H4,29,H3,H4,draw,move limit reached,300,1284282910
+H3-H4,30,H4,H3,H4,all pieces captured,219,1284282910
+H3-H4,31,H3,H4,draw,move limit reached,300,1301061505
+H3-H4,32,H4,H3,draw,move limit reached,300,1301061505
+H3-H4,33,H3,H4,draw,move limit reached,300,1720510188
+H3-H4,34,H4,H3,draw,move limit reached,300,1720510188
+H3-H4,35,H3,H4,draw,move limit reached,300,1737286303
+H3-H4,36,H4,H3,H4,16 endgame steps completed,127,1737286303
+H3-H4,37,H3,H4,H4,all pieces captured,156,1754070530
+H3-H4,38,H4,H3,H4,all pieces captured,157,1754070530
+H3-H4,39,H3,H4,H4,all pieces captured,158,1770841013
+H3-H4,40,H4,H3,draw,move limit reached,300,1770841013
+H3-H4,41,H3,H4,draw,move limit reached,300,1653399728
+H3-H4,42,H4,H3,draw,move limit reached,300,1653399728
+H3-H4,43,H3,H4,H4,all pieces captured,124,1670176803
+H3-H4,44,H4,H3,H4,all pieces captured,163,1670176803
+H3-H4,45,H3,H4,draw,move limit reached,300,1686954454
+H3-H4,46,H4,H3,draw,move limit reached,300,1686954454
+H3-H4,47,H3,H4,H4,all pieces captured,278,1703731577
+H3-H4,48,H4,H3,draw,move limit reached,300,1703731577
+H3-H4,49,H3,H4,draw,move limit reached,300,1586274884
+H3-H4,50,H4,H3,draw,move limit reached,300,1586274884
+H3-H4,51,H3,H4,H3,all pieces captured,151,1603051511
+H3-H4,52,H4,H3,H4,all pieces captured,77,1603051511
+H3-H4,53,H3,H4,draw,move limit reached,300,1619846042
+H3-H4,54,H4,H3,draw,move limit reached,300,1619846042
+H3-H4,55,H3,H4,draw,move limit reached,300,1636624141
+H3-H4,56,H4,H3,H4,all pieces captured,127,1636624141
+H3-H4,57,H3,H4,H4,all pieces captured,148,1519168520
+H3-H4,58,H4,H3,draw,move limit reached,300,1519168520
+H3-H4,59,H3,H4,draw,move limit reached,300,1535946171
+H3-H4,60,H4,H3,draw,move limit reached,300,1535946171
+H3-H4,61,H3,H4,draw,move limit reached,300,1552721198
+H3-H4,62,H4,H3,draw,move limit reached,300,1552721198
+H3-H4,63,H3,H4,draw,move limit reached,300,1569498833
+H3-H4,64,H4,H3,H4,all pieces captured,213,1569498833
+H3-H4,65,H3,H4,draw,move limit reached,300,915115379
+H3-H4,66,H4,H3,draw,move limit reached,300,915115379
+H3-H4,67,H3,H4,draw,move limit reached,300,931892960
+H3-H4,68,H4,H3,draw,move limit reached,300,931892960
+H3-H4,69,H3,H4,draw,move limit reached,300,948671133
+H3-H4,70,H4,H3,draw,move limit reached,300,948671133
+H3-H4,71,H3,H4,draw,move limit reached,300,965449226
+H3-H4,72,H4,H3,draw,move limit reached,300,965449226
+H3-H4,73,H3,H4,draw,move limit reached,300,848019215
+H3-H4,74,H4,H3,draw,move limit reached,300,848019215
+H3-H4,75,H3,H4,draw,move limit reached,300,864795836
+H3-H4,76,H4,H3,draw,move limit reached,300,864795836
+H3-H4,77,H3,H4,draw,move limit reached,300,881570857
+H3-H4,78,H4,H3,draw,move limit reached,300,881570857
+H3-H4,79,H3,H4,draw,move limit reached,300,898348486
+H3-H4,80,H4,H3,draw,move limit reached,300,898348486
+H3-H4,81,H3,H4,draw,move limit reached,300,780898011
+H3-H4,82,H4,H3,draw,move limit reached,300,780898011
+H3-H4,83,H3,H4,H4,all pieces captured,146,797674056
+H3-H4,84,H4,H3,H4,all pieces captured,175,797674056
+H3-H4,85,H3,H4,draw,move limit reached,300,814462949
+H3-H4,86,H4,H3,draw,move limit reached,300,814462949
+H3-H4,87,H3,H4,draw,move limit reached,300,831241106
+H3-H4,88,H4,H3,draw,move limit reached,300,831241106
+H3-H4,89,H3,H4,draw,move limit reached,300,713791639
+H3-H4,90,H4,H3,draw,move limit reached,300,713791639
+H3-H4,91,H3,H4,draw,move limit reached,300,730568708
+H3-H4,92,H4,H3,draw,move limit reached,300,730568708
+H3-H4,93,H3,H4,draw,move limit reached,300,747342257
+H3-H4,94,H4,H3,draw,move limit reached,300,747342257
+H3-H4,95,H3,H4,draw,move limit reached,300,764119342
+H3-H4,96,H4,H3,H4,all pieces captured,109,764119342
+H3-H4,97,H3,H4,draw,move limit reached,300,1183544451
+H3-H4,98,H4,H3,H4,all pieces captured,113,1183544451
+H3-H4,99,H3,H4,draw,move limit reached,300,1200321584
+H3-H4,100,H4,H3,draw,move limit reached,300,1200321584

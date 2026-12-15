@@ -1,0 +1,334 @@
+/*
+ * style.css - Look of the Sholo Goti web game.
+ *
+ * Idea: the game is traditionally drawn with chalk on the floor. The board is a
+ * red oxide cement floor with chalk lines, the page around it is a lime-washed
+ * wall, and the controls have the green of painted window shutters.
+ *
+ * Contents: 1 tokens, 2 base, 3 controls, 4 split layout, 5 board,
+ *           6 menu, 7 game, 8 pages and tables, 9 dialog, 10 small screens
+ */
+
+/* ---------- 1. Tokens ---------- */
+
+:root {
+  --floor: #8c2b23;
+  --chalk: #f6f1e4;
+  --wall: #eef2ee;
+  --wall-shade: #d3dcd5;
+  --shutter: #1e5b47;
+  --ink: #1b2622;
+  --ink-soft: #4c5b55;
+  --turmeric: #f7bd26;
+
+  --font: "Gill Sans Nova", "Gill Sans", "Trebuchet MS", "Noto Sans", sans-serif;
+  --font-bangla: "Nirmala UI", "Noto Sans Bengali", "Kohinoor Bangla", "Vrinda", var(--font);
+
+  --hop-ms: 250ms; /* duration of one piece movement; set by BoardView.setHopTime */
+}
+
+/* ---------- 2. Base ---------- */
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--ink);
+  font: 1.0625rem/1.5 var(--font);
+}
+
+h1, h2, h3, p, ul, ol, fieldset { margin: 0; }
+h1 { font-size: 2rem; line-height: 1.15; }
+h2 { font-size: 1.25rem; line-height: 1.3; }
+h3 { font-size: 1.0625rem; }
+
+:focus-visible {
+  outline: 3px solid var(--turmeric);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.row { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+.note { color: var(--ink-soft); font-size: 0.9375rem; }
+
+.warning {
+  padding: 0.625rem 0.875rem;
+  border-left: 4px solid var(--turmeric);
+  background: #fff8e2;
+}
+
+/* Hidden for a moment, so it does not flash while the scripts are loading. */
+.load-warning {
+  max-width: 36rem;
+  margin: 3rem auto;
+  padding: 0 1.25rem;
+  animation: appear 0s 1.5s both;
+}
+@keyframes appear { from { visibility: hidden; } }
+
+/* ---------- 3. Controls ---------- */
+
+.button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  border: 2px solid var(--shutter);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--shutter);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.button:hover { background: var(--wall-shade); }
+.button.primary { background: var(--shutter); color: #fff; }
+.button.primary:hover { background: #174838; }
+.button.danger { border-color: var(--floor); background: var(--floor); color: #fff; }
+.button.danger:hover { background: #6f2019; }
+.button.large { width: 100%; min-height: 3.25rem; font-size: 1.1875rem; }
+.button:disabled { opacity: 0.5; cursor: default; }
+
+fieldset { min-width: 0; padding: 0; border: 0; }
+legend { padding: 0 0 0.375rem; font-weight: 600; }
+
+/* Radio buttons shown as one joined strip. */
+.choices {
+  display: flex;
+  border: 2px solid var(--shutter);
+  border-radius: 4px;
+  overflow: hidden;
+  background: #fff;
+}
+.choices label { flex: 1; display: flex; cursor: pointer; }
+.choices label + label { border-left: 2px solid var(--shutter); }
+.choices input { position: absolute; opacity: 0; }
+.choices span {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.5rem;
+  line-height: 1.2;
+  text-align: center;
+}
+.choices input:checked + span { background: var(--shutter); color: #fff; font-weight: 600; }
+.choices input:focus-visible + span { outline: 3px solid var(--turmeric); outline-offset: -5px; }
+
+.fields { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: end; }
+.fields label { flex: 1 1 9rem; display: grid; gap: 0.25rem; font-size: 0.9375rem; }
+/* The depth list is short, so the heuristic names get the space. */
+.fields label:has([data-fill="heuristics"]) { flex-grow: 1; flex-basis: 13rem; }
+.menu-form .fields label:has([data-fill="depths"]) { flex: 0 1 6rem; }
+.fields select, .fields input[type="number"] {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.625rem;
+  border: 2px solid var(--shutter);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+.checks { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.check, .fields .check { display: flex; gap: 0.5rem; align-items: center; min-height: 2.75rem; cursor: pointer; }
+.check input { width: 1.25rem; height: 1.25rem; accent-color: var(--shutter); }
+
+/* ---------- 4. Split layout: floor with the board, wall with the controls ---------- */
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(22rem, 27rem);
+  min-height: 100vh;
+}
+.floor {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  padding: 1rem;
+  background: var(--floor);
+}
+.side { padding: 2rem 1.75rem; }
+
+/* ---------- 5. Board (SVG created by BoardView in ui.js) ---------- */
+
+.board { display: block; width: 100%; height: 100%; max-height: 60rem; }
+
+.board .line {
+  fill: none;
+  stroke: var(--chalk);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+.board .point { fill: var(--chalk); }
+.board .trail {
+  fill: none;
+  stroke: var(--turmeric);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.7;
+}
+
+.board .piece { transition: transform var(--hop-ms) ease-in-out, opacity var(--hop-ms); }
+.board .piece.captured { opacity: 0; }
+.board .piece circle { stroke-width: 3; }
+.board .piece.bottom .body { fill: var(--chalk); stroke: #b9ae96; }
+.board .piece.bottom .ring { fill: none; stroke: #cfc5ae; }
+.board .piece.top .body { fill: #1b2622; stroke: #000; }
+.board .piece.top .ring { fill: none; stroke: #4c5b55; }
+
+/* Marks: thin ring = can move, thick ring = selected, dot = move, dot in ring = capture landing. */
+.board .mark { fill: none; stroke: var(--turmeric); pointer-events: none; }
+.board .mark.movable { stroke-width: 3; opacity: 0.75; }
+.board .mark.selected { stroke-width: 8; }
+.board .mark.step, .board .mark.landing-dot { fill: var(--turmeric); stroke: none; }
+.board .mark.landing { stroke-width: 5; }
+.board .mark.target { stroke-width: 7; stroke-linecap: round; }
+
+.board .name {
+  fill: #fff;
+  font-size: 15px;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--floor);
+  stroke-width: 5px;
+  pointer-events: none;
+}
+
+.board .hit { fill: transparent; outline: none; }
+.board .hit.active { cursor: pointer; }
+.board .hit:focus-visible { stroke: #fff; stroke-width: 4; stroke-dasharray: 8 6; }
+
+/* ---------- 6. Menu ---------- */
+
+#screen-menu .side { display: grid; gap: 1.5rem; align-content: center; }
+
+.title { font-size: 1.375rem; font-weight: 600; }
+.title span {
+  display: block;
+  color: var(--floor);
+  font: 700 3.5rem/1.2 var(--font-bangla);
+}
+.menu-form { display: grid; gap: 1.125rem; }
+
+.rules summary { font-weight: 600; cursor: pointer; }
+.rules ul { display: grid; gap: 0.375rem; padding: 0.625rem 0 0 1.125rem; }
+
+/* ---------- 7. Game ---------- */
+
+.game { grid-template-rows: auto 1fr; }
+.game .floor { grid-row: 1 / 3; }
+.game .status { display: grid; gap: 0.75rem; justify-items: start; align-content: start; padding-bottom: 0; }
+.game .panel {
+  display: grid;
+  gap: 0.875rem;
+  grid-template-rows: auto auto auto minmax(8rem, 1fr);
+  padding-top: 1.25rem;
+}
+
+.status-text { font-size: 1.75rem; }
+.status-hint { min-height: 3em; color: var(--ink-soft); }
+
+.teams { display: grid; width: 100%; border-top: 2px solid var(--wall-shade); }
+.team {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 0.875rem;
+  align-items: center;
+  padding: 0.625rem 0.5rem;
+  border-bottom: 2px solid var(--wall-shade);
+}
+.team span { white-space: nowrap; }
+.team span:last-child { color: var(--ink-soft); }
+.team.to-move { background: #fff; box-shadow: inset 5px 0 0 var(--turmeric); padding-left: 0.875rem; }
+.team b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+
+.note:empty { display: none; }
+
+.stone { width: 1.625rem; height: 1.625rem; border-radius: 50%; border: 2px solid var(--ink); }
+.stone.bottom { background: var(--chalk); }
+.stone.top { background: var(--ink); }
+
+.move-log {
+  position: relative;
+  height: 0;
+  min-height: 100%;
+  overflow-y: auto;
+  padding: 0.25rem 0.5rem 0.25rem 3.25rem;
+  border: 2px solid var(--wall-shade);
+  background: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.move-log li::marker { color: var(--ink-soft); }
+.move-log .stone { display: inline-block; width: 0.8125rem; height: 0.8125rem; margin-right: 0.5rem; vertical-align: -1px; }
+.move-log .capture { font-weight: 700; }
+
+/* ---------- 8. Pages and tables ---------- */
+
+.page {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  width: min(100%, 70rem);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+.page > p { max-width: 44rem; }
+.page > div, .page > section, .page > form { width: 100%; }
+.closed { min-height: 100vh; align-content: center; justify-items: center; text-align: center; }
+
+.experiment-form { display: grid; gap: 1rem; max-width: 48rem; }
+#experiment-progress, #experiment-results { display: grid; gap: 0.75rem; }
+#experiment-bar { width: 100%; max-width: 48rem; height: 1rem; accent-color: var(--shutter); }
+
+.table-wrap { margin-bottom: 1.5rem; overflow-x: auto; }
+table { border-collapse: collapse; background: #fff; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+caption { padding-bottom: 0.5rem; font-weight: 600; text-align: left; }
+th, td { padding: 0.4375rem 0.75rem; border: 1px solid var(--wall-shade); text-align: left; }
+th { background: var(--wall-shade); line-height: 1.25; vertical-align: bottom; }
+.number { text-align: right; }
+
+/* ---------- 9. Dialog ---------- */
+
+dialog {
+  width: min(24rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--wall);
+  color: var(--ink);
+}
+dialog::backdrop { background: rgb(27 38 34 / 60%); }
+dialog form { display: grid; gap: 1rem; }
+
+/* ---------- 10. Small screens and motion settings ---------- */
+
+@media (max-width: 52rem) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .floor { position: static; height: auto; padding: 0.5rem; }
+  .side { padding: 1.25rem 1rem; }
+
+  #screen-menu .floor { display: none; }
+
+  .game { grid-template-rows: none; }
+  .game .floor { grid-row: auto; }
+  .game .status { order: -1; gap: 0.5rem; padding-bottom: 0.75rem; }
+  .game .board { height: auto; max-height: calc(100vh - 12rem); min-height: 24rem; }
+  .game .teams { grid-template-columns: 1fr 1fr; gap: 0 0.5rem; border-top: 0; }
+  .game .team { grid-template-columns: auto 1fr; gap: 0 0.5rem; padding: 0.375rem 0.5rem; font-size: 0.9375rem; line-height: 1.3; }
+  .game .team span:not(.stone) { grid-column: 2; text-align: left; }
+  .game .team.to-move { padding-left: 0.75rem; }
+  .status-text { font-size: 1.375rem; }
+  .status-hint { min-height: 1.5em; }
+  .move-log { height: 14rem; min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board .piece { transition: none; }
+}

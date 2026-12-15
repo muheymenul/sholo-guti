@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sholo Goti (16 Guti) against a minimax AI with four heuristics.">
+  <meta name="theme-color" content="#8c2b23">
+  <title>Sholo Goti</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238c2b23'/%3E%3Ccircle cx='11' cy='16' r='6' fill='%23f6f1e4'/%3E%3Ccircle cx='22' cy='16' r='6' fill='%231b2622'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+  <!-- Visible only if main.js could not start, e.g. the file was opened without a server. -->
+  <p id="load-warning" class="load-warning">
+    The game could not start. Open this folder through a local server: run
+    <code>npx serve .</code> and use the address it prints.
+  </p>
+
+  <!-- ===================== Start menu ===================== -->
+  <main id="screen-menu" class="screen split" hidden>
+    <div class="floor">
+      <svg id="menu-board" class="board" role="img" aria-label="Sholo Goti board in the start position"></svg>
+    </div>
+
+    <div class="side">
+      <h1 class="title"><span lang="bn">ষোল গুটি</span> Sholo Goti</h1>
+
+      <form id="menu-form" class="menu-form">
+        <fieldset>
+          <legend>Who plays?</legend>
+          <div class="choices">
+            <label><input type="radio" name="mode" value="hvh"><span>Human vs Human</span></label>
+            <label><input type="radio" name="mode" value="hva" checked><span>Human vs AI</span></label>
+            <label><input type="radio" name="mode" value="ava"><span>AI vs AI</span></label>
+          </div>
+        </fieldset>
+
+        <!-- data-modes: the modes in which this part of the form is shown -->
+        <fieldset data-modes="hva">
+          <legend>Your team</legend>
+          <div class="choices">
+            <label><input type="radio" name="humanSide" value="bottom" checked><span>Bottom (white)</span></label>
+            <label><input type="radio" name="humanSide" value="top"><span>Top (black)</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Who moves first?</legend>
+          <div class="choices">
+            <label><input type="radio" name="first" value="bottom" checked><span>Bottom</span></label>
+            <label><input type="radio" name="first" value="top"><span>Top</span></label>
+            <label><input type="radio" name="first" value="random"><span>Random</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset data-modes="hva">
+          <legend>AI opponent</legend>
+          <div class="fields">
+            <label>Heuristic <select name="aiHeuristic" data-fill="heuristics" data-default="H4"></select></label>
+            <label>Search depth <select name="aiDepth" data-fill="depths"></select></label>
+          </div>
+        </fieldset>
+
+        <fieldset data-modes="ava">
+          <legend>Bottom AI (white)</legend>
+          <div class="fields">
+            <label>Heuristic <select name="bottomHeuristic" data-fill="heuristics" data-default="H4"></select></label>
+            <label>Search depth <select name="bottomDepth" data-fill="depths"></select></label>
+          </div>
+        </fieldset>
+        <fieldset data-modes="ava">
+          <legend>Top AI (black)</legend>
+          <div class="fields">
+            <label>Heuristic <select name="topHeuristic" data-fill="heuristics" data-default="H1"></select></label>
+            <label>Search depth <select name="topDepth" data-fill="depths"></select></label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="button primary large">Start game</button>
+      </form>
+
+      <nav class="row" aria-label="Other pages">
+        <button type="button" class="button" data-open="scores">Score log</button>
+        <button type="button" class="button" data-open="experiment">Experiment</button>
+      </nav>
+
+      <details class="rules">
+        <summary>How to play</summary>
+        <ul>
+          <li>Move one piece along a line to the next empty point, in any direction.</li>
+          <li>Capture by jumping over one opponent piece to the empty point behind it, on the same straight line.</li>
+          <li>After a jump, the same piece may jump again. Capturing and continuing are both optional.</li>
+          <li>You win by capturing every opponent piece, or when your opponent cannot move.</li>
+          <li>When a team has one piece left and nobody can capture, each move counts as a step. The first team to 16 steps wins. A capture resets the count.</li>
+          <li>After 300 moves the game is a draw.</li>
+        </ul>
+      </details>
+    </div>
+  </main>
+
+  <!-- ======================== Game ======================== -->
+  <main id="screen-game" class="screen split game" hidden>
+    <div class="floor">
+      <svg id="game-board" class="board" role="group" aria-label="Game board"></svg>
+    </div>
+
+    <section class="side status" aria-label="Game status">
+      <h1 id="status-text" class="status-text" aria-live="polite"></h1>
+      <p id="status-hint" class="status-hint"></p>
+      <button type="button" id="end-turn" class="button primary" hidden>End turn here</button>
+
+      <div id="result-actions" class="row" hidden>
+        <button type="button" id="play-again" class="button primary">Play again</button>
+        <button type="button" id="result-menu" class="button">Start menu</button>
+      </div>
+
+      <!-- data-player: 1 = BOTTOM, 2 = TOP (the constants in rules.js) -->
+      <div class="teams">
+        <div class="team" data-player="2">
+          <span class="stone top"></span>
+          <strong data-part="name"></strong>
+          <span>Pieces <b data-part="pieces"></b></span>
+          <span>Steps <b data-part="steps"></b>/16</span>
+        </div>
+        <div class="team" data-player="1">
+          <span class="stone bottom"></span>
+          <strong data-part="name"></strong>
+          <span>Pieces <b data-part="pieces"></b></span>
+          <span>Steps <b data-part="steps"></b>/16</span>
+        </div>
+      </div>
+      <p id="endgame-note" class="note"></p>
+    </section>
+
+    <section class="side panel" aria-label="Game controls">
+      <div class="row">
+        <button type="button" id="restart" class="button">Restart</button>
+        <button type="button" id="quit" class="button">Quit</button>
+      </div>
+      <div class="fields">
+        <label id="speed-field">AI speed
+          <select id="speed">
+            <option value="slow">Slow</option>
+            <option value="normal" selected>Normal</option>
+            <option value="fast">Fast</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="show-labels"> Show point names</label>
+      </div>
+      <h2>Moves</h2>
+      <ol id="move-log" class="move-log" tabindex="0" aria-label="Move log"></ol>
+    </section>
+  </main>
+
+  <!-- ===================== Game closed ==================== -->
+  <main id="screen-closed" class="screen page closed" hidden>
+    <h1>Game closed</h1>
+    <p>The game was ended before it finished, so no score was saved.</p>
+    <button type="button" class="button primary" data-open="menu">Back to start menu</button>
+  </main>
+
+  <!-- ====================== Score log ===================== -->
+  <main id="screen-scores" class="screen page" hidden>
+    <button type="button" class="button" data-open="menu">Back to start menu</button>
+    <h1>Score log</h1>
+    <p>Every finished Human vs AI game is saved in this browser. Games you restart or quit are not.</p>
+    <p id="scores-warning" class="warning" hidden>
+      This browser blocks saved data, so the log is lost when you close the page. Export it first.
+    </p>
+    <div id="scores-summary"></div>
+    <div id="scores-games"></div>
+    <div class="row">
+      <button type="button" id="scores-export" class="button primary">Export CSV</button>
+      <button type="button" id="scores-clear" class="button">Delete all scores</button>
+    </div>
+  </main>
+
+  <!-- ====================== Experiment ==================== -->
+  <main id="screen-experiment" class="screen page" hidden>
+    <button type="button" class="button" data-open="menu">Back to start menu</button>
+    <h1>Experiment</h1>
+    <p>
+      Every pair of heuristics plays a match without animation. Each side moves first in half of the
+      games. The same settings and seed always give the same wins, losses and draws.
+    </p>
+
+    <form id="experiment-form" class="experiment-form">
+      <fieldset>
+        <legend>Heuristics</legend>
+        <div id="experiment-heuristics" class="checks"></div>
+      </fieldset>
+      <div class="fields">
+        <label>Games per pair <input type="number" name="gamesPerPair" min="2" step="2" required></label>
+        <label>Search depth <select name="depth" data-fill="depths"></select></label>
+        <label>Random opening moves <input type="number" name="openingMoves" min="0" max="10" step="1" required></label>
+        <label>Seed <input type="number" name="seed" min="0" step="1" required></label>
+      </div>
+      <p class="note">Use depth 3 for the report. At depths 2 and 4 both sides play so carefully that almost every game is a draw.</p>
+      <div class="row">
+        <button type="submit" id="experiment-run" class="button primary">Run experiment</button>
+        <button type="button" id="experiment-cancel" class="button" hidden>Cancel</button>
+      </div>
+    </form>
+
+    <div id="experiment-progress" hidden>
+      <progress id="experiment-bar" aria-label="Experiment progress"></progress>
+      <p id="experiment-status"></p>
+    </div>
+
+    <section id="experiment-results" hidden>
+      <h2 id="experiment-best"></h2>
+      <div id="experiment-tables"></div>
+      <h3>Download results</h3>
+      <div id="experiment-downloads" class="row"></div>
+    </section>
+  </main>
+
+  <!-- ===================== Quit dialog ==================== -->
+  <dialog id="quit-dialog" aria-labelledby="quit-title">
+    <form method="dialog">
+      <h2 id="quit-title">Are you sure?</h2>
+      <p>Quitting ends this game. It will not be saved.</p>
+      <div class="row">
+        <button value="quit" class="button danger">Quit</button>
+        <button value="cancel" class="button" autofocus>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+</body>
+</html>

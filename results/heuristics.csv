@@ -1,0 +1,5 @@
+Heuristic,Name,Games,Wins,Losses,Draws,Win-loss ratio,Win rate,Points,Avg moves,Avg ms per move,Avg nodes per move
+H1,Material,300,34,141,125,0.24,11.3%,96.5,235.4,0.149,216
+H2,Material + mobility,300,28,113,159,0.25,9.3%,107.5,236.0,0.578,553
+H3,Material + safety + position,300,66,34,200,1.94,22.0%,166,264.3,0.511,558
+H4,Advanced (threats + endgame),300,161,1,138,161.00,53.7%,230,212.9,2.129,855
