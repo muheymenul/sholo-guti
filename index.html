@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Sholo Goti (16 Guti) against a minimax AI with four heuristics.">
+  <meta name="description" content="Sholo Goti (16 Guti): play the classic Bangladeshi board game against a friend or the computer.">
   <meta name="theme-color" content="#8c2b23">
   <title>Sholo Goti</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238c2b23'/%3E%3Ccircle cx='11' cy='16' r='6' fill='%23f6f1e4'/%3E%3Ccircle cx='22' cy='16' r='6' fill='%231b2622'/%3E%3C/svg%3E">
@@ -12,6 +12,39 @@
 </head>
 <body>
 
+  <!-- Drawings used in several places: <svg><use href="#name"></use></svg> -->
+  <svg class="sprite" aria-hidden="true">
+    <!-- The two players: a piece with a human face and a piece with a robot face -->
+    <symbol id="face-human" viewBox="0 0 48 48">
+      <circle class="stone-body" cx="24" cy="24" r="21"/>
+      <circle class="stone-ink" cx="17" cy="20" r="2.8"/><circle class="stone-ink" cx="31" cy="20" r="2.8"/>
+      <path class="stone-line" d="M15 28q9 9 18 0"/>
+    </symbol>
+    <symbol id="face-ai" viewBox="0 0 48 48">
+      <circle class="stone-body" cx="24" cy="24" r="21"/>
+      <rect class="stone-line" x="12" y="15" width="24" height="12" rx="4"/>
+      <circle class="stone-ink" cx="19" cy="21" r="2.6"/><circle class="stone-ink" cx="29" cy="21" r="2.6"/>
+      <path class="stone-line" d="M17 34h14"/>
+    </symbol>
+    <symbol id="stone" viewBox="0 0 48 48">
+      <circle class="stone-body" cx="24" cy="24" r="21"/><circle class="stone-line thin" cx="24" cy="24" r="12"/>
+    </symbol>
+    <!-- Buttons -->
+    <symbol id="icon-play" viewBox="0 0 24 24"><path class="solid" d="M7 4v16l13-8z"/></symbol>
+    <symbol id="icon-restart" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.5-5.4M8 2.5v4.6h4.6"/></symbol>
+    <symbol id="icon-quit" viewBox="0 0 24 24"><path d="M10 4H5v16h5M10 12h10M16 8l4 4-4 4"/></symbol>
+    <symbol id="icon-help" viewBox="0 0 24 24"><path d="M8 9a4 4 0 1 1 5.6 3.7c-1.1.5-1.6 1.2-1.6 2.6"/><circle class="solid" cx="12" cy="19.4" r="1.5"/></symbol>
+    <symbol id="icon-more" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></symbol>
+    <symbol id="icon-scores" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20V9"/></symbol>
+    <symbol id="icon-trophy" viewBox="0 0 24 24"><path class="solid" d="M7 3h10v7a5 5 0 0 1-10 0z"/><path d="M7 5H3.5c0 4 1.500 5.500 4 6M17 5h3.500c0 4-1.500 5.500-4 6M12 15v4M8 20.500h8"/></symbol>
+    <!-- Thinking styles of the AI (see js/ai-info.js) -->
+    <symbol id="icon-count" viewBox="0 0 24 24"><circle cx="8" cy="16" r="4"/><circle cx="16" cy="16" r="4"/><circle cx="12" cy="8.500" r="4"/></symbol>
+    <symbol id="icon-moves" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.500-3.300 7.700-8 9-4.700-1.300-8-4.500-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></symbol>
+    <symbol id="icon-crown" viewBox="0 0 24 24"><path d="M4 18L3 7l5.500 4L12 4l3.500 7L21 7l-1 11z"/></symbol>
+  </svg>
+
   <!-- Visible only if main.js could not start, e.g. the file was opened without a server. -->
   <p id="load-warning" class="load-warning">
     The game could not start. Open this folder through a local server: run
@@ -19,126 +52,127 @@
   </p>
 
   <!-- ===================== Start menu ===================== -->
-  <main id="screen-menu" class="screen split" hidden>
-    <div class="floor">
-      <svg id="menu-board" class="board" role="img" aria-label="Sholo Goti board in the start position"></svg>
-    </div>
+  <main id="screen-menu" class="screen menu" hidden>
+    <header class="floor hero">
+      <div class="hero-text">
+        <h1><span lang="bn">ষোল গুটি</span> Sholo Goti</h1>
+        <p>The classic 16-piece board game. Jump over the other team and capture them all.</p>
+        <button type="button" class="button on-floor" data-dialog="rules-dialog">
+          <svg class="icon"><use href="#icon-help"></use></svg>How to play
+        </button>
+      </div>
+      <svg id="menu-board" class="board" role="img" aria-label="The board with 16 white and 16 black pieces"></svg>
+    </header>
 
     <div class="side">
-      <h1 class="title"><span lang="bn">ষোল গুটি</span> Sholo Goti</h1>
-
       <form id="menu-form" class="menu-form">
         <fieldset>
-          <legend>Who plays?</legend>
-          <div class="choices">
-            <label><input type="radio" name="mode" value="hvh"><span>Human vs Human</span></label>
-            <label><input type="radio" name="mode" value="hva" checked><span>Human vs AI</span></label>
-            <label><input type="radio" name="mode" value="ava"><span>AI vs AI</span></label>
+          <legend>Choose who plays <small>Tap one</small></legend>
+          <div class="options stacked">
+            <label class="option">
+              <input type="radio" name="mode" value="hva" checked>
+              <span class="option-body">
+                <span class="versus"><svg class="stone white"><use href="#face-human"></use></svg><svg class="stone black"><use href="#face-ai"></use></svg></span>
+                <span><strong>Human vs AI</strong>Play the computer</span>
+              </span>
+            </label>
+            <label class="option">
+              <input type="radio" name="mode" value="hvh">
+              <span class="option-body">
+                <span class="versus"><svg class="stone white"><use href="#face-human"></use></svg><svg class="stone black"><use href="#face-human"></use></svg></span>
+                <span><strong>Human vs Human</strong>Two friends, one device</span>
+              </span>
+            </label>
+            <label class="option">
+              <input type="radio" name="mode" value="ava">
+              <span class="option-body">
+                <span class="versus"><svg class="stone white"><use href="#face-ai"></use></svg><svg class="stone black"><use href="#face-ai"></use></svg></span>
+                <span><strong>AI vs AI</strong>Watch two computers</span>
+              </span>
+            </label>
           </div>
         </fieldset>
 
         <!-- data-modes: the modes in which this part of the form is shown -->
         <fieldset data-modes="hva">
-          <legend>Your team</legend>
-          <div class="choices">
-            <label><input type="radio" name="humanSide" value="bottom" checked><span>Bottom (white)</span></label>
-            <label><input type="radio" name="humanSide" value="top"><span>Top (black)</span></label>
+          <legend>Your pieces</legend>
+          <div class="options">
+            <label class="option">
+              <input type="radio" name="humanSide" value="bottom" checked>
+              <span class="option-body"><svg class="stone white"><use href="#stone"></use></svg><span><strong>White</strong>Bottom</span></span>
+            </label>
+            <label class="option">
+              <input type="radio" name="humanSide" value="top">
+              <span class="option-body"><svg class="stone black"><use href="#stone"></use></svg><span><strong>Black</strong>Top</span></span>
+            </label>
           </div>
         </fieldset>
 
         <fieldset>
           <legend>Who moves first?</legend>
-          <div class="choices">
-            <label><input type="radio" name="first" value="bottom" checked><span>Bottom</span></label>
-            <label><input type="radio" name="first" value="top"><span>Top</span></label>
-            <label><input type="radio" name="first" value="random"><span>Random</span></label>
+          <div class="options">
+            <label class="option small"><input type="radio" name="first" value="bottom" checked><span class="option-body"><strong>White</strong></span></label>
+            <label class="option small"><input type="radio" name="first" value="top"><span class="option-body"><strong>Black</strong></span></label>
+            <label class="option small"><input type="radio" name="first" value="random"><span class="option-body"><strong>Random</strong></span></label>
           </div>
         </fieldset>
 
-        <fieldset data-modes="hva">
-          <legend>AI opponent</legend>
-          <div class="fields">
-            <label>Heuristic <select name="aiHeuristic" data-fill="heuristics" data-default="H4"></select></label>
-            <label>Search depth <select name="aiDepth" data-fill="depths"></select></label>
-          </div>
-        </fieldset>
+        <!-- data-ai-picker: main.js fills these with the heuristic and depth choices -->
+        <fieldset data-modes="hva" data-ai-picker="ai" data-default="H4"><legend>Your AI opponent</legend></fieldset>
+        <fieldset data-modes="ava" data-ai-picker="bottom" data-default="H4"><legend>White AI</legend></fieldset>
+        <fieldset data-modes="ava" data-ai-picker="top" data-default="H1"><legend>Black AI</legend></fieldset>
 
-        <fieldset data-modes="ava">
-          <legend>Bottom AI (white)</legend>
-          <div class="fields">
-            <label>Heuristic <select name="bottomHeuristic" data-fill="heuristics" data-default="H4"></select></label>
-            <label>Search depth <select name="bottomDepth" data-fill="depths"></select></label>
-          </div>
-        </fieldset>
-        <fieldset data-modes="ava">
-          <legend>Top AI (black)</legend>
-          <div class="fields">
-            <label>Heuristic <select name="topHeuristic" data-fill="heuristics" data-default="H1"></select></label>
-            <label>Search depth <select name="topDepth" data-fill="depths"></select></label>
-          </div>
-        </fieldset>
-
-        <button type="submit" class="button primary large">Start game</button>
+        <div class="start-bar">
+          <button type="submit" class="button start"><svg class="icon"><use href="#icon-play"></use></svg>Start game</button>
+        </div>
       </form>
 
       <nav class="row" aria-label="Other pages">
-        <button type="button" class="button" data-open="scores">Score log</button>
-        <button type="button" class="button" data-open="experiment">Experiment</button>
+        <button type="button" class="button" data-open="scores"><svg class="icon"><use href="#icon-scores"></use></svg>Score log</button>
+        <button type="button" class="button" data-open="experiment"><svg class="icon"><use href="#icon-chart"></use></svg>Experiment</button>
       </nav>
-
-      <details class="rules">
-        <summary>How to play</summary>
-        <ul>
-          <li>Move one piece along a line to the next empty point, in any direction.</li>
-          <li>Capture by jumping over one opponent piece to the empty point behind it, on the same straight line.</li>
-          <li>After a jump, the same piece may jump again. Capturing and continuing are both optional.</li>
-          <li>You win by capturing every opponent piece, or when your opponent cannot move.</li>
-          <li>When a team has one piece left and nobody can capture, each move counts as a step. The first team to 16 steps wins. A capture resets the count.</li>
-          <li>After 300 moves the game is a draw.</li>
-        </ul>
-      </details>
     </div>
   </main>
 
   <!-- ======================== Game ======================== -->
-  <main id="screen-game" class="screen split game" hidden>
+  <main id="screen-game" class="screen game" hidden>
+    <section class="status" aria-label="Game status">
+      <!-- data-player: 1 = BOTTOM (white), 2 = TOP (black), the constants in rules.js -->
+      <div class="teams">
+        <div class="team" data-player="1">
+          <svg class="stone white"><use href="#stone"></use></svg>
+          <span class="team-name"><strong data-part="name"></strong><small data-part="detail"></small></span>
+          <span class="team-count"><b data-part="pieces"></b><small>pieces</small></span>
+          <span class="team-steps" hidden>Steps <b data-part="steps"></b>/16</span>
+        </div>
+        <div class="team" data-player="2">
+          <svg class="stone black"><use href="#stone"></use></svg>
+          <span class="team-name"><strong data-part="name"></strong><small data-part="detail"></small></span>
+          <span class="team-count"><b data-part="pieces"></b><small>pieces</small></span>
+          <span class="team-steps" hidden>Steps <b data-part="steps"></b>/16</span>
+        </div>
+      </div>
+      <div class="message">
+        <h1 id="status-text" aria-live="polite"></h1>
+        <p id="status-hint"></p>
+        <button type="button" id="end-turn" class="button start" hidden>End turn</button>
+        <button type="button" id="play-again" class="button start" hidden>Play again</button>
+      </div>
+    </section>
+
     <div class="floor">
       <svg id="game-board" class="board" role="group" aria-label="Game board"></svg>
     </div>
 
-    <section class="side status" aria-label="Game status">
-      <h1 id="status-text" class="status-text" aria-live="polite"></h1>
-      <p id="status-hint" class="status-hint"></p>
-      <button type="button" id="end-turn" class="button primary" hidden>End turn here</button>
+    <nav class="toolbar" aria-label="Game controls">
+      <button type="button" id="restart" class="tool"><svg class="icon"><use href="#icon-restart"></use></svg>Restart</button>
+      <button type="button" id="quit" class="tool"><svg class="icon"><use href="#icon-quit"></use></svg>Quit</button>
+      <button type="button" class="tool" data-dialog="rules-dialog"><svg class="icon"><use href="#icon-help"></use></svg>Rules</button>
+      <button type="button" id="open-panel" class="tool only-small"><svg class="icon"><use href="#icon-more"></use></svg>Options</button>
+    </nav>
 
-      <div id="result-actions" class="row" hidden>
-        <button type="button" id="play-again" class="button primary">Play again</button>
-        <button type="button" id="result-menu" class="button">Start menu</button>
-      </div>
-
-      <!-- data-player: 1 = BOTTOM, 2 = TOP (the constants in rules.js) -->
-      <div class="teams">
-        <div class="team" data-player="2">
-          <span class="stone top"></span>
-          <strong data-part="name"></strong>
-          <span>Pieces <b data-part="pieces"></b></span>
-          <span>Steps <b data-part="steps"></b>/16</span>
-        </div>
-        <div class="team" data-player="1">
-          <span class="stone bottom"></span>
-          <strong data-part="name"></strong>
-          <span>Pieces <b data-part="pieces"></b></span>
-          <span>Steps <b data-part="steps"></b>/16</span>
-        </div>
-      </div>
-      <p id="endgame-note" class="note"></p>
-    </section>
-
-    <section class="side panel" aria-label="Game controls">
-      <div class="row">
-        <button type="button" id="restart" class="button">Restart</button>
-        <button type="button" id="quit" class="button">Quit</button>
-      </div>
+    <!-- Beside the board on a large screen; opened with "Options" on a phone. -->
+    <section id="panel" class="panel" aria-label="Options and moves">
       <div class="fields">
         <label id="speed-field">AI speed
           <select id="speed">
@@ -151,6 +185,7 @@
       </div>
       <h2>Moves</h2>
       <ol id="move-log" class="move-log" tabindex="0" aria-label="Move log"></ol>
+      <button type="button" id="close-panel" class="button only-small">Back to the board</button>
     </section>
   </main>
 
@@ -158,7 +193,7 @@
   <main id="screen-closed" class="screen page closed" hidden>
     <h1>Game closed</h1>
     <p>The game was ended before it finished, so no score was saved.</p>
-    <button type="button" class="button primary" data-open="menu">Back to start menu</button>
+    <button type="button" class="button start" data-open="menu">Back to start menu</button>
   </main>
 
   <!-- ====================== Score log ===================== -->
@@ -185,6 +220,7 @@
       Every pair of heuristics plays a match without animation. Each side moves first in half of the
       games. The same settings and seed always give the same wins, losses and draws.
     </p>
+    <button type="button" class="button" data-dialog="ai-dialog"><svg class="icon"><use href="#icon-help"></use></svg>What are heuristic and depth?</button>
 
     <form id="experiment-form" class="experiment-form">
       <fieldset>
@@ -217,6 +253,22 @@
     </section>
   </main>
 
+  <!-- ==================== End of a game =================== -->
+  <dialog id="result-dialog" class="result" aria-labelledby="result-title">
+    <div id="confetti" class="confetti" aria-hidden="true"></div>
+    <form method="dialog">
+      <svg id="result-art" class="result-art"><use href="#icon-trophy"></use></svg>
+      <h2 id="result-title"></h2>
+      <p id="result-reason"></p>
+      <p id="result-moves" class="note"></p>
+      <button value="again" class="button start" autofocus><svg class="icon"><use href="#icon-restart"></use></svg>Play again</button>
+      <div class="row">
+        <button value="menu" class="button">Menu</button>
+        <button value="board" class="button">View board</button>
+      </div>
+    </form>
+  </dialog>
+
   <!-- ===================== Quit dialog ==================== -->
   <dialog id="quit-dialog" aria-labelledby="quit-title">
     <form method="dialog">
@@ -226,6 +278,76 @@
         <button value="quit" class="button danger">Quit</button>
         <button value="cancel" class="button" autofocus>Cancel</button>
       </div>
+    </form>
+  </dialog>
+
+  <!-- ===================== How to play ==================== -->
+  <dialog id="rules-dialog" aria-labelledby="rules-title">
+    <form method="dialog">
+      <h2 id="rules-title" tabindex="-1" autofocus>How to play</h2>
+      <ul class="rules">
+        <li>
+          <svg class="rule-art" viewBox="0 0 120 60" aria-hidden="true">
+            <path class="line" d="M20 30h80"/><circle class="point" cx="100" cy="30" r="4"/>
+            <circle class="white" cx="20" cy="30" r="13"/><path class="arrow" d="M42 30h40M74 22l9 8-9 8"/>
+          </svg>
+          <p><strong>Move</strong> one piece along a line to the next empty point, in any direction.</p>
+        </li>
+        <li>
+          <svg class="rule-art" viewBox="0 0 120 60" aria-hidden="true">
+            <path class="line" d="M15 40h90"/><circle class="point" cx="105" cy="40" r="4"/>
+            <circle class="white" cx="15" cy="40" r="13"/><circle class="black" cx="60" cy="40" r="13"/>
+            <path class="arrow" d="M22 22Q60-8 98 22M97 11l2 12-12 0"/>
+          </svg>
+          <p><strong>Capture</strong> by jumping over one opponent piece to the empty point behind it.</p>
+        </li>
+        <li>
+          <svg class="rule-art" viewBox="0 0 120 60" aria-hidden="true">
+            <path class="line" d="M15 48h48V4"/><circle class="white" cx="15" cy="48" r="9"/>
+            <circle class="black" cx="39" cy="48" r="9"/><circle class="black" cx="63" cy="26" r="9"/>
+            <path class="arrow" d="M18 34Q38 16 54 38M74 46Q98 26 76 6M86 5l-11 0 2 11"/>
+          </svg>
+          <p><strong>Jump again</strong> with the same piece if you can. You may also stop.</p>
+        </li>
+        <li>
+          <svg class="rule-art" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-trophy"></use></svg>
+          <p><strong>Win</strong> by capturing all 16 pieces, or when your opponent is stuck and cannot move.</p>
+        </li>
+      </ul>
+      <details>
+        <summary>More rules</summary>
+        <ul class="more-rules">
+          <li>Capturing is never forced.</li>
+          <li>At the tip of a triangle, its side and the board's diagonal count as one line, so pieces can capture their way out.</li>
+          <li>If a team has one piece left and nobody can capture, each move counts as a step. The first team to 16 steps wins. A capture resets the steps.</li>
+          <li>After 300 moves the game is a draw.</li>
+        </ul>
+      </details>
+      <button class="button primary">Got it</button>
+    </form>
+  </dialog>
+
+  <!-- ================ Heuristic and depth help ============= -->
+  <dialog id="ai-dialog" aria-labelledby="ai-title">
+    <form method="dialog">
+      <h2 id="ai-title" tabindex="-1" autofocus>How does the AI think?</h2>
+      <section>
+        <h3>Heuristic: what the AI looks at</h3>
+        <p>The AI cannot play every possible game to the end. It gives each position a score instead. The heuristic decides what counts in that score.</p>
+        <ul id="ai-help-styles" class="styles"></ul>
+        <p class="note">More bars mean stronger, based on 600 AI vs AI games.</p>
+      </section>
+      <section>
+        <h3>Depth: how many moves it looks ahead</h3>
+        <p>Before it moves, the AI plays some moves in its head. With depth 3 it imagines:</p>
+        <ol class="ahead">
+          <li><svg class="stone black"><use href="#face-ai"></use></svg>its move</li>
+          <li><svg class="stone white"><use href="#face-human"></use></svg>your reply</li>
+          <li><svg class="stone black"><use href="#face-ai"></use></svg>its next move</li>
+        </ol>
+        <p>A higher depth sees traps earlier, but needs more time.</p>
+      </section>
+      <button class="button primary">Got it</button>
     </form>
   </dialog>
 

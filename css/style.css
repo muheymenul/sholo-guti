@@ -3,10 +3,12 @@
  *
  * Idea: the game is traditionally drawn with chalk on the floor. The board is a
  * red oxide cement floor with chalk lines, the page around it is a lime-washed
- * wall, and the controls have the green of painted window shutters.
+ * wall, and the controls have the green of painted window shutters. Turmeric
+ * yellow means "act here": the Start button, the player to move, possible moves.
  *
- * Contents: 1 tokens, 2 base, 3 controls, 4 split layout, 5 board,
- *           6 menu, 7 game, 8 pages and tables, 9 dialog, 10 small screens
+ * The rules are written for a phone first; section 10 adds the large screen.
+ * Contents: 1 tokens, 2 base, 3 drawings, 4 buttons and fields, 5 options,
+ *           6 menu, 7 board, 8 game, 9 pages, tables and dialogs, 10 large screens
  */
 
 /* ---------- 1. Tokens ---------- */
@@ -17,9 +19,11 @@
   --wall: #eef2ee;
   --wall-shade: #d3dcd5;
   --shutter: #1e5b47;
+  --shutter-light: #dcebe3;
   --ink: #1b2622;
   --ink-soft: #4c5b55;
   --turmeric: #f7bd26;
+  --turmeric-dark: #b47c00;
 
   --font: "Gill Sans Nova", "Gill Sans", "Trebuchet MS", "Noto Sans", sans-serif;
   --font-bangla: "Nirmala UI", "Noto Sans Bengali", "Kohinoor Bangla", "Vrinda", var(--font);
@@ -30,20 +34,22 @@
 /* ---------- 2. Base ---------- */
 
 * { box-sizing: border-box; }
-
 [hidden] { display: none !important; }
+html { scroll-padding-bottom: 6rem; } /* keeps the selected field above the Start bar */
 
 body {
   margin: 0;
   background: var(--wall);
   color: var(--ink);
-  font: 1.0625rem/1.5 var(--font);
+  font: 1.0625rem/1.45 var(--font);
+  -webkit-tap-highlight-color: transparent;
 }
 
 h1, h2, h3, p, ul, ol, fieldset { margin: 0; }
 h1 { font-size: 2rem; line-height: 1.15; }
-h2 { font-size: 1.25rem; line-height: 1.3; }
-h3 { font-size: 1.0625rem; }
+h2 { font-size: 1.375rem; line-height: 1.25; }
+h3 { font-size: 1.125rem; line-height: 1.3; }
+small { font-size: 0.875rem; }
 
 :focus-visible {
   outline: 3px solid var(--turmeric);
@@ -53,80 +59,93 @@ h3 { font-size: 1.0625rem; }
 
 .row { display: flex; flex-wrap: wrap; gap: 0.625rem; }
 .note { color: var(--ink-soft); font-size: 0.9375rem; }
-
-.warning {
-  padding: 0.625rem 0.875rem;
-  border-left: 4px solid var(--turmeric);
-  background: #fff8e2;
-}
+.warning { padding: 0.625rem 0.875rem; border-left: 4px solid var(--turmeric); background: #fff8e2; }
 
 /* Hidden for a moment, so it does not flash while the scripts are loading. */
-.load-warning {
-  max-width: 36rem;
-  margin: 3rem auto;
-  padding: 0 1.25rem;
-  animation: appear 0s 1.5s both;
-}
+.load-warning { max-width: 36rem; margin: 3rem auto; padding: 0 1.25rem; animation: appear 0s 1.5s both; }
 @keyframes appear { from { visibility: hidden; } }
 
-/* ---------- 3. Controls ---------- */
+/* ---------- 3. Drawings (defined at the top of index.html) ---------- */
+
+.sprite { position: absolute; width: 0; height: 0; }
+
+.icon {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.solid { fill: currentColor; }
+
+/* A piece, with or without a face. The two colours are passed on to the drawing. */
+.stone { flex: none; width: 2.5rem; height: 2.5rem; --body: var(--chalk); --line: #8d8268; --edge: #a2977c; }
+.stone.black { --body: var(--ink); --line: #a9b8b1; --edge: #000; }
+.stone-body { fill: var(--body); stroke: var(--edge); stroke-width: 2.5; }
+.stone-ink { fill: var(--line); }
+.stone.white .stone-ink, .stone.white .stone-line { --line: var(--ink); }
+.stone-line { fill: none; stroke: var(--line); stroke-width: 2.6; stroke-linecap: round; }
+.stone-line.thin { stroke-width: 2; opacity: 0.45; }
+
+/* ---------- 4. Buttons and fields ---------- */
 
 .button {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
   min-height: 2.75rem;
   padding: 0.5rem 1.125rem;
   border: 2px solid var(--shutter);
-  border-radius: 4px;
+  border-radius: 8px;
   background: transparent;
   color: var(--shutter);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
-.button:hover { background: var(--wall-shade); }
-.button.primary { background: var(--shutter); color: #fff; }
-.button.primary:hover { background: #174838; }
-.button.danger { border-color: var(--floor); background: var(--floor); color: #fff; }
-.button.danger:hover { background: #6f2019; }
-.button.large { width: 100%; min-height: 3.25rem; font-size: 1.1875rem; }
 .button:disabled { opacity: 0.5; cursor: default; }
+.button.primary { background: var(--shutter); color: #fff; }
+.button.danger { border-color: var(--floor); background: var(--floor); color: #fff; }
+.button.on-floor { border-color: var(--chalk); color: var(--chalk); }
+
+/* The main action. It is the only yellow button on a screen, with a solid lower
+   edge, so it looks like something to press. */
+.button.start {
+  border-color: var(--ink);
+  background: var(--turmeric);
+  box-shadow: 0 4px 0 var(--ink);
+  color: var(--ink);
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+.button.start:active { box-shadow: 0 1px 0 var(--ink); transform: translateY(3px); }
+
+/* Only for a mouse: on a phone, a hover colour would stay after a tap. */
+@media (hover: hover) {
+  .button:hover, .tool:hover { background: var(--shutter-light); }
+  .button.primary:hover { background: #174838; }
+  .button.danger:hover { background: #6f2019; }
+  .button.on-floor:hover { background: rgb(246 241 228 / 15%); }
+  .button.start:hover { background: #ffcf4d; }
+  .option:hover .option-body { border-color: var(--shutter); }
+}
 
 fieldset { min-width: 0; padding: 0; border: 0; }
-legend { padding: 0 0 0.375rem; font-weight: 600; }
-
-/* Radio buttons shown as one joined strip. */
-.choices {
-  display: flex;
-  border: 2px solid var(--shutter);
-  border-radius: 4px;
-  overflow: hidden;
-  background: #fff;
-}
-.choices label { flex: 1; display: flex; cursor: pointer; }
-.choices label + label { border-left: 2px solid var(--shutter); }
-.choices input { position: absolute; opacity: 0; }
-.choices span {
-  flex: 1;
-  display: grid;
-  place-items: center;
-  min-height: 2.75rem;
-  padding: 0.25rem 0.5rem;
-  line-height: 1.2;
-  text-align: center;
-}
-.choices input:checked + span { background: var(--shutter); color: #fff; font-weight: 600; }
-.choices input:focus-visible + span { outline: 3px solid var(--turmeric); outline-offset: -5px; }
+legend { padding: 0 0 0.5rem; font-size: 1.1875rem; font-weight: 700; }
+legend small { margin-left: 0.375rem; color: var(--ink-soft); font-weight: 400; }
 
 .fields { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: end; }
 .fields label { flex: 1 1 9rem; display: grid; gap: 0.25rem; font-size: 0.9375rem; }
-/* The depth list is short, so the heuristic names get the space. */
-.fields label:has([data-fill="heuristics"]) { flex-grow: 1; flex-basis: 13rem; }
-.menu-form .fields label:has([data-fill="depths"]) { flex: 0 1 6rem; }
 .fields select, .fields input[type="number"] {
   width: 100%;
   min-height: 2.75rem;
   padding: 0.375rem 0.625rem;
   border: 2px solid var(--shutter);
-  border-radius: 4px;
+  border-radius: 8px;
   background: #fff;
   color: var(--ink);
   font: inherit;
@@ -135,156 +154,238 @@ legend { padding: 0 0 0.375rem; font-weight: 600; }
 .check, .fields .check { display: flex; gap: 0.5rem; align-items: center; min-height: 2.75rem; cursor: pointer; }
 .check input { width: 1.25rem; height: 1.25rem; accent-color: var(--shutter); }
 
-/* ---------- 4. Split layout: floor with the board, wall with the controls ---------- */
+/* ---------- 5. Options: cards with a round mark that is empty or ticked ---------- */
 
-.split {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(22rem, 27rem);
-  min-height: 100vh;
+.options { display: flex; gap: 0.5rem; }
+.options.stacked { display: grid; }
+.option { position: relative; flex: 1 1 0; min-width: 0; cursor: pointer; }
+.option input { position: absolute; opacity: 0; }
+
+.option-body {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  height: 100%;
+  min-height: 3.5rem;
+  padding: 0.5rem 2.5rem 0.5rem 0.75rem;
+  border: 2px solid #9db0a6;
+  border-radius: 10px;
+  background: #fff;
+  line-height: 1.25;
 }
-.floor {
-  position: sticky;
-  top: 0;
+.option-body strong { display: block; }
+.option input:checked + .option-body { border-color: var(--shutter); background: var(--shutter-light); box-shadow: inset 0 0 0 1px var(--shutter); }
+.option input:focus-visible + .option-body { outline: 3px solid var(--turmeric); outline-offset: 2px; }
+
+/* The round mark. */
+.option-body::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 2px solid #9db0a6;
+  border-radius: 50%;
+  background: #fff;
+  transform: translateY(-50%);
+}
+.option input:checked + .option-body::after {
+  border-color: var(--shutter);
+  background: var(--shutter) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 100%;
+}
+
+.option.small .option-body { min-height: 3rem; padding: 0.375rem 1.75rem 0.375rem 0.5rem; font-size: 0.9375rem; }
+.option.small .option-body::after { right: 0.375rem; width: 1.1875rem; height: 1.1875rem; }
+
+/* Tiles: the content is centred and the mark sits on the top edge. */
+.option.tile .option-body { flex-direction: column; gap: 0.125rem; justify-content: center; min-height: 3rem; padding: 0.625rem 0.25rem 0.5rem; text-align: center; }
+.option.tile .option-body::after { top: 0; right: 50%; width: 1.25rem; height: 1.25rem; transform: translate(50%, -50%); opacity: 0; }
+.option.tile input:checked + .option-body::after { opacity: 1; }
+.option.tile .icon { width: 1.75rem; height: 1.75rem; color: var(--shutter); }
+
+.option-body > .stone { width: 2rem; height: 2rem; }
+.versus { display: flex; }
+.versus .stone + .stone { margin-left: -0.5rem; }
+
+.strength { display: inline-flex; gap: 3px; align-items: flex-end; height: 1rem; }
+.strength i { width: 6px; border-radius: 1px; background: #bccac2; }
+.strength i:nth-child(1) { height: 40%; }
+.strength i:nth-child(2) { height: 60%; }
+.strength i:nth-child(3) { height: 80%; }
+.strength i:nth-child(4) { height: 100%; }
+.strength i.on { background: var(--shutter); }
+
+.choice-title { display: flex; gap: 0.375rem; align-items: center; min-height: 2.75rem; font-weight: 600; }
+.choice-title + .options { margin-top: 0.25rem; }
+.help-button {
   display: grid;
   place-items: center;
-  height: 100vh;
-  padding: 1rem;
-  background: var(--floor);
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
 }
-.side { padding: 2rem 1.75rem; }
+.help-button .icon { width: 1.625rem; height: 1.625rem; padding: 0.125rem; border-radius: 50%; background: var(--shutter); stroke-width: 3; }
+.explanation { min-height: 2.9em; padding-top: 0.5rem; color: var(--ink-soft); }
 
-/* ---------- 5. Board (SVG created by BoardView in ui.js) ---------- */
+/* ---------- 6. Menu ---------- */
 
-.board { display: block; width: 100%; height: 100%; max-height: 60rem; }
+.floor { background: var(--floor); color: var(--chalk); }
 
-.board .line {
-  fill: none;
-  stroke: var(--chalk);
-  stroke-width: 4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0.85;
+.hero { display: flex; gap: 0.75rem; align-items: center; justify-content: space-between; padding: 1rem; }
+.hero h1 { font-size: 1.1875rem; font-weight: 600; }
+.hero h1 span { display: block; font: 700 2.625rem/1.2 var(--font-bangla); }
+.hero p { max-width: 24rem; margin: 0.375rem 0 0.75rem; line-height: 1.35; }
+.hero .board { flex: none; width: 8rem; }
+
+.side { width: min(100%, 34rem); margin: 0 auto; padding: 1.125rem 1rem 1.5rem; }
+.menu-form { display: grid; gap: 1.375rem; }
+
+/* Stays at the bottom of the screen, so it is visible without scrolling. */
+.start-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin: 0 -1rem;
+  padding: 0.75rem 1rem 1rem;
+  background: var(--wall);
+  box-shadow: 0 -10px 12px -6px var(--wall);
 }
+.start-bar .button { width: 100%; min-height: 3.25rem; animation: invite 0.7s 0.8s 2 ease-in-out; }
+@keyframes invite { 50% { transform: scale(1.035); background: #ffdc7a; } }
+
+#screen-menu nav { padding-top: 0.75rem; }
+#screen-menu nav .button { flex: 1; }
+
+/* ---------- 7. Board (SVG created by BoardView in ui.js) ---------- */
+
+.board { display: block; }
+
+.board .line { fill: none; stroke: var(--chalk); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
 .board .point { fill: var(--chalk); }
-.board .trail {
-  fill: none;
-  stroke: var(--turmeric);
-  stroke-width: 10;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0.7;
-}
+.board .trail { fill: none; stroke: var(--turmeric); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; opacity: 0.7; }
 
 .board .piece { transition: transform var(--hop-ms) ease-in-out, opacity var(--hop-ms); }
 .board .piece.captured { opacity: 0; }
 .board .piece circle { stroke-width: 3; }
 .board .piece.bottom .body { fill: var(--chalk); stroke: #b9ae96; }
 .board .piece.bottom .ring { fill: none; stroke: #cfc5ae; }
-.board .piece.top .body { fill: #1b2622; stroke: #000; }
-.board .piece.top .ring { fill: none; stroke: #4c5b55; }
+.board .piece.top .body { fill: var(--ink); stroke: #000; }
+.board .piece.top .ring { fill: none; stroke: var(--ink-soft); }
 
 /* Marks: thin ring = can move, thick ring = selected, dot = move, dot in ring = capture landing. */
 .board .mark { fill: none; stroke: var(--turmeric); pointer-events: none; }
-.board .mark.movable { stroke-width: 3; opacity: 0.75; }
-.board .mark.selected { stroke-width: 8; }
+.board .mark.movable { stroke-width: 5; }
+.board .mark.selected { stroke-width: 10; }
 .board .mark.step, .board .mark.landing-dot { fill: var(--turmeric); stroke: none; }
 .board .mark.landing { stroke-width: 5; }
 .board .mark.target { stroke-width: 7; stroke-linecap: round; }
 
-.board .name {
-  fill: #fff;
-  font-size: 15px;
-  text-anchor: middle;
-  paint-order: stroke;
-  stroke: var(--floor);
-  stroke-width: 5px;
-  pointer-events: none;
-}
+.board .name { fill: #fff; font-size: 15px; text-anchor: middle; paint-order: stroke; stroke: var(--floor); stroke-width: 5px; pointer-events: none; }
 
 .board .hit { fill: transparent; outline: none; }
 .board .hit.active { cursor: pointer; }
 .board .hit:focus-visible { stroke: #fff; stroke-width: 4; stroke-dasharray: 8 6; }
 
-/* ---------- 6. Menu ---------- */
+/* ---------- 8. Game: status, board and buttons share one screen ---------- */
 
-#screen-menu .side { display: grid; gap: 1.5rem; align-content: center; }
-
-.title { font-size: 1.375rem; font-weight: 600; }
-.title span {
-  display: block;
-  color: var(--floor);
-  font: 700 3.5rem/1.2 var(--font-bangla);
-}
-.menu-form { display: grid; gap: 1.125rem; }
-
-.rules summary { font-weight: 600; cursor: pointer; }
-.rules ul { display: grid; gap: 0.375rem; padding: 0.625rem 0 0 1.125rem; }
-
-/* ---------- 7. Game ---------- */
-
-.game { grid-template-rows: auto 1fr; }
-.game .floor { grid-row: 1 / 3; }
-.game .status { display: grid; gap: 0.75rem; justify-items: start; align-content: start; padding-bottom: 0; }
-.game .panel {
+.game {
   display: grid;
-  gap: 0.875rem;
-  grid-template-rows: auto auto auto minmax(8rem, 1fr);
-  padding-top: 1.25rem;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100dvh; /* excludes the address bar of a phone browser */
 }
 
-.status-text { font-size: 1.75rem; }
-.status-hint { min-height: 3em; color: var(--ink-soft); }
-
-.teams { display: grid; width: 100%; border-top: 2px solid var(--wall-shade); }
+.teams { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; padding: 0.5rem; }
 .team {
   display: grid;
-  grid-template-columns: auto 1fr auto auto;
-  gap: 0.875rem;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0 0.5rem;
   align-items: center;
-  padding: 0.625rem 0.5rem;
-  border-bottom: 2px solid var(--wall-shade);
+  padding: 0.375rem 0.5rem;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  line-height: 1.15;
 }
-.team span { white-space: nowrap; }
-.team span:last-child { color: var(--ink-soft); }
-.team.to-move { background: #fff; box-shadow: inset 5px 0 0 var(--turmeric); padding-left: 0.875rem; }
-.team b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.team .stone { width: 1.875rem; height: 1.875rem; }
+.team.to-move { border-color: var(--ink); background: var(--turmeric); }
+.team-name strong { display: block; }
+.team-name small { display: block; font-size: 0.75rem; }
+.team-count { text-align: center; }
+.team-count b { display: block; font-size: 1.5rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.team-count small { font-size: 0.6875rem; }
+.team-steps { grid-column: 1 / -1; padding-top: 0.25rem; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 
-.note:empty { display: none; }
+.message {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 0.75rem;
+  align-items: center;
+  min-height: 3.375rem;
+  padding: 0 0.75rem 0.5rem;
+}
+.message h1 { font-size: 1.1875rem; }
+.message p { grid-column: 1; color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.25; }
+.message .button { grid-column: 2; grid-row: 1 / 3; min-height: 2.5rem; padding: 0.25rem 0.875rem; font-size: 1rem; }
 
-.stone { width: 1.625rem; height: 1.625rem; border-radius: 50%; border: 2px solid var(--ink); }
-.stone.bottom { background: var(--chalk); }
-.stone.top { background: var(--ink); }
+.game .floor { min-height: 0; padding: 0.375rem; }
+.game .board { width: 100%; height: 100%; }
+
+.toolbar { display: flex; padding: 0.125rem 0.25rem; }
+.tool {
+  flex: 1;
+  display: grid;
+  gap: 0.0625rem;
+  justify-items: center;
+  align-content: center;
+  min-height: 3.125rem;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--shutter);
+  font: 600 0.8125rem/1.2 var(--font);
+  cursor: pointer;
+}
+
+.panel { display: none; }
+.panel.open {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  gap: 0.875rem;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  padding: 1.25rem 1rem;
+  background: var(--wall);
+}
 
 .move-log {
-  position: relative;
-  height: 0;
-  min-height: 100%;
   overflow-y: auto;
   padding: 0.25rem 0.5rem 0.25rem 3.25rem;
   border: 2px solid var(--wall-shade);
+  border-radius: 8px;
   background: #fff;
   font-variant-numeric: tabular-nums;
 }
 .move-log li::marker { color: var(--ink-soft); }
-.move-log .stone { display: inline-block; width: 0.8125rem; height: 0.8125rem; margin-right: 0.5rem; vertical-align: -1px; }
+.move-log .dot { display: inline-block; width: 0.8125rem; height: 0.8125rem; margin-right: 0.5rem; border: 2px solid var(--ink); border-radius: 50%; vertical-align: -1px; }
+.move-log .dot.bottom { background: var(--chalk); }
+.move-log .dot.top { background: var(--ink); }
 .move-log .capture { font-weight: 700; }
 
-/* ---------- 8. Pages and tables ---------- */
+/* ---------- 9. Pages, tables and dialogs ---------- */
 
-.page {
-  display: grid;
-  gap: 1.25rem;
-  justify-items: start;
-  width: min(100%, 70rem);
-  margin: 0 auto;
-  padding: 2rem 1.25rem 4rem;
-}
+.page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; justify-items: start; width: min(100%, 70rem); margin: 0 auto; padding: 1.5rem 1rem 4rem; }
 .page > p { max-width: 44rem; }
 .page > div, .page > section, .page > form { width: 100%; }
 .closed { min-height: 100vh; align-content: center; justify-items: center; text-align: center; }
 
 .experiment-form { display: grid; gap: 1rem; max-width: 48rem; }
-#experiment-progress, #experiment-results { display: grid; gap: 0.75rem; }
+#experiment-progress, #experiment-results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
 #experiment-bar { width: 100%; max-width: 48rem; height: 1rem; accent-color: var(--shutter); }
 
 .table-wrap { margin-bottom: 1.5rem; overflow-x: auto; }
@@ -294,41 +395,83 @@ th, td { padding: 0.4375rem 0.75rem; border: 1px solid var(--wall-shade); text-a
 th { background: var(--wall-shade); line-height: 1.25; vertical-align: bottom; }
 .number { text-align: right; }
 
-/* ---------- 9. Dialog ---------- */
-
 dialog {
-  width: min(24rem, calc(100vw - 2rem));
-  padding: 1.5rem;
+  width: min(30rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 1.25rem;
   border: 0;
-  border-radius: 6px;
+  border-radius: 14px;
   background: var(--wall);
   color: var(--ink);
 }
-dialog::backdrop { background: rgb(27 38 34 / 60%); }
+dialog::backdrop { background: rgb(27 38 34 / 65%); }
 dialog form { display: grid; gap: 1rem; }
+dialog h2:focus { outline: none; box-shadow: none; }
+#quit-dialog { width: min(24rem, calc(100vw - 2rem)); }
 
-/* ---------- 10. Small screens and motion settings ---------- */
+.rules { display: grid; gap: 0.75rem; padding: 0; list-style: none; }
+.rules li { display: grid; grid-template-columns: 7rem 1fr; gap: 0.875rem; align-items: center; line-height: 1.35; }
+.rule-art { width: 7rem; height: 4rem; padding: 0.25rem; border-radius: 8px; background: var(--floor); color: var(--turmeric); }
+.rule-art .line { fill: none; stroke: var(--chalk); stroke-width: 2.5; }
+.rule-art .point { fill: var(--chalk); }
+.rule-art .white { fill: var(--chalk); }
+.rule-art .black { fill: var(--ink); }
+.rule-art .arrow { fill: none; stroke: var(--turmeric); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.rule-art use { fill: none; stroke: currentColor; stroke-width: 1.5; }
+summary { min-height: 2rem; font-weight: 600; cursor: pointer; }
+.more-rules { display: grid; gap: 0.375rem; padding: 0.25rem 0 0 1.125rem; }
 
-@media (max-width: 52rem) {
-  .split { grid-template-columns: minmax(0, 1fr); }
-  .floor { position: static; height: auto; padding: 0.5rem; }
-  .side { padding: 1.25rem 1rem; }
+#ai-dialog section { display: grid; gap: 0.625rem; }
+.styles { display: grid; gap: 0.625rem; padding: 0; list-style: none; }
+.styles li { display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem; align-items: center; line-height: 1.3; }
+.styles .icon { width: 2rem; height: 2rem; color: var(--shutter); }
+.styles strong { display: block; }
+.ahead { display: flex; gap: 0.5rem; padding: 0; list-style: none; }
+.ahead li { flex: 1; display: grid; gap: 0.25rem; justify-items: center; padding: 0.5rem 0.25rem; border-radius: 8px; background: #fff; font-size: 0.9375rem; text-align: center; }
 
-  #screen-menu .floor { display: none; }
+/* Result popup */
+.result { width: min(24rem, calc(100vw - 2rem)); text-align: center; overflow: hidden; }
+.result[open] { animation: pop 0.35s cubic-bezier(0.2, 1.4, 0.5, 1); }
+@keyframes pop { from { transform: scale(0.7); opacity: 0; } }
+.result form { position: relative; justify-items: center; gap: 0.75rem; }
+.result h2 { font-size: 1.625rem; text-wrap: balance; }
+.result .button.start { width: 100%; margin: 0.25rem 0; }
+.result .row { width: 100%; }
+.result .row .button { flex: 1; }
+.result-art { width: 6rem; height: 6rem; padding: 1.125rem; border-radius: 50%; background: var(--floor); color: var(--turmeric); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.result.loss .result-art { padding: 0.75rem; --body: var(--ink); --line: #a9b8b1; --edge: #000; }
+.result.draw .result-art { background: var(--shutter); }
 
-  .game { grid-template-rows: none; }
-  .game .floor { grid-row: auto; }
-  .game .status { order: -1; gap: 0.5rem; padding-bottom: 0.75rem; }
-  .game .board { height: auto; max-height: calc(100vh - 12rem); min-height: 24rem; }
-  .game .teams { grid-template-columns: 1fr 1fr; gap: 0 0.5rem; border-top: 0; }
-  .game .team { grid-template-columns: auto 1fr; gap: 0 0.5rem; padding: 0.375rem 0.5rem; font-size: 0.9375rem; line-height: 1.3; }
-  .game .team span:not(.stone) { grid-column: 2; text-align: left; }
-  .game .team.to-move { padding-left: 0.75rem; }
-  .status-text { font-size: 1.375rem; }
-  .status-hint { min-height: 1.5em; }
-  .move-log { height: 14rem; min-height: 0; }
+.confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.confetti i { position: absolute; top: -1rem; width: 0.5rem; height: 0.875rem; animation: fall linear 2 both; }
+@keyframes fall { to { transform: translateY(40rem) rotate(720deg); } }
+
+/* ---------- 10. Large screens and motion settings ---------- */
+
+@media (min-width: 56rem) {
+  .menu { display: grid; grid-template-columns: minmax(0, 1fr) minmax(28rem, 34rem); }
+  .hero { position: sticky; top: 0; flex-direction: row; gap: 2rem; justify-content: center; height: 100vh; padding: 2rem; }
+  .hero-text { max-width: 20rem; }
+  .hero h1 { font-size: 1.5rem; }
+  .hero h1 span { font-size: 4rem; }
+  .hero p { font-size: 1.1875rem; margin: 0.75rem 0 1.25rem; }
+  .hero .board { width: auto; max-width: 50%; height: min(100%, 44rem); }
+  .menu .side { padding: 2rem 2rem 1.5rem; }
+
+  .game { grid-template: "floor status" auto "floor toolbar" auto "floor panel" minmax(0, 1fr) / minmax(0, 1fr) 26rem; }
+  .game .floor { grid-area: floor; padding: 1rem; }
+  .status { grid-area: status; padding: 1rem 1rem 0; }
+  .toolbar { grid-area: toolbar; padding: 0.5rem 1rem; }
+  .message { min-height: 5.5rem; align-content: center; }
+  .message h1 { font-size: 1.5rem; }
+  .message p { font-size: 1.0625rem; }
+  .tool { font-size: 0.9375rem; }
+  .panel, .panel.open { position: static; grid-area: panel; display: grid; gap: 0.75rem; grid-template-rows: auto auto minmax(0, 1fr); padding: 0.5rem 1.5rem 1.5rem; }
+  .only-small { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .board .piece { transition: none; }
+  .start-bar .button, .result[open] { animation: none; }
+  .confetti { display: none; }
 }

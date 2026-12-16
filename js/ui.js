@@ -1,6 +1,6 @@
 /**
  * ui.js - Everything that draws on the page: the SVG board, the game panel,
- * tables, downloads and switching between screens.
+ * tables, downloads, the result popup and switching between screens.
  *
  * This module contains no game logic. It is told what to show, and it reports
  * clicks on the board through a callback.
@@ -10,7 +10,8 @@ import { LINES, POINTS } from './board.js';
 import { BOTTOM, EMPTY, TOP, formatMove } from './rules.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const SCALE = 100; // SVG units per board column / row
+const SCALE_X = 100; // SVG units per board column
+const SCALE_Y = 84; //  SVG units per row; a little less, so the board fits on a phone
 const PIECE_RADIUS = 27;
 
 /** CSS class of each player. */
@@ -30,6 +31,15 @@ export function showScreen(name) {
   window.scrollTo(0, 0);
 }
 
+/** Create a drawing from the icons at the top of index.html. */
+export function createIcon(name) {
+  const icon = document.createElementNS(SVG_NS, 'svg');
+  icon.setAttribute('class', 'icon');
+  icon.setAttribute('aria-hidden', 'true');
+  addSvg(icon, 'use', { href: `#${name}` });
+  return icon;
+}
+
 /* ------------------------------------------------------------------ */
 /* Board                                                               */
 /* ------------------------------------------------------------------ */
@@ -43,7 +53,7 @@ function addSvg(parent, tag, attributes = {}) {
 }
 
 /** Drawing position of a point in SVG units. */
-const positionOf = (id) => ({ x: POINTS[id].x * SCALE, y: POINTS[id].y * SCALE });
+const positionOf = (id) => ({ x: POINTS[id].x * SCALE_X, y: POINTS[id].y * SCALE_Y });
 
 /** A list of points as text for an SVG polyline. */
 const toPolyline = (ids) => ids.map((id) => `${positionOf(id).x},${positionOf(id).y}`).join(' ');
@@ -56,7 +66,7 @@ export class BoardView {
    *   activated with the keyboard; leave it out for a picture without input
    */
   constructor(svg, onPoint) {
-    svg.setAttribute('viewBox', '-45 -245 490 890');
+    svg.setAttribute('viewBox', '-42 -210 484 756');
     this.svg = svg;
     this.pieces = new Map(); // point id -> piece element
     this.board = null; //       last shown position, used for the spoken labels
@@ -73,7 +83,7 @@ export class BoardView {
     this.nameLayer = addSvg(svg, 'g');
     for (const { id, label } of POINTS) {
       const { x, y } = positionOf(id);
-      addSvg(this.nameLayer, 'text', { class: 'name', x, y: y + 42 }).textContent = label;
+      addSvg(this.nameLayer, 'text', { class: 'name', x, y: y + 40 }).textContent = label;
     }
     this.showNames(false);
     if (onPoint) this.addHitAreas(onPoint);
@@ -85,7 +95,7 @@ export class BoardView {
     this.hits = POINTS.map(({ id, zone }) => {
       const { x, y } = positionOf(id);
       const hit = addSvg(layer, 'circle', {
-        class: 'hit', cx: x, cy: y, r: zone === 'grid' ? 46 : 33, role: 'button', tabindex: -1,
+        class: 'hit', cx: x, cy: y, r: zone === 'grid' ? 42 : 33, role: 'button', tabindex: -1,
       });
       hit.addEventListener('click', () => onPoint(id));
       hit.addEventListener('keydown', (event) => {
@@ -148,7 +158,7 @@ export class BoardView {
     this.svg.style.setProperty('--hop-ms', `${ms}ms`);
   }
 
-  /** Show the path of the last move. */
+  /** Show the path of the last move, including the points it jumped over. */
   setTrail(path) {
     this.trail.setAttribute('points', toPolyline(path));
   }
@@ -219,21 +229,24 @@ export function showStatus(text, hint = '') {
 /**
  * Update the two team rows.
  * @param {object} info
- * @param {string[]} info.names   indexed by player
- * @param {number[]} info.pieces  indexed by player
- * @param {number[]} info.steps   indexed by player
- * @param {number} info.turn      player to move; 0 when the game is over
- * @param {string} info.note      explanation of the endgame counter
+ * @param {string[]} info.names    indexed by player, e.g. "You"
+ * @param {string[]} info.details  indexed by player, e.g. "H4 Master, depth 3"
+ * @param {number[]} info.pieces   indexed by player
+ * @param {number[]} info.steps    indexed by player
+ * @param {boolean} info.showSteps true when a team is down to its last piece
+ * @param {number} info.turn       player to move; 0 when the game is over
  */
-export function showTeams({ names, pieces, steps, turn, note }) {
+export function showTeams({ names, details, pieces, steps, showSteps, turn }) {
   for (const row of document.querySelectorAll('.team')) {
     const player = Number(row.dataset.player);
+    const part = (name) => row.querySelector(`[data-part="${name}"]`);
     row.classList.toggle('to-move', player === turn);
-    row.querySelector('[data-part="name"]').textContent = names[player];
-    row.querySelector('[data-part="pieces"]').textContent = pieces[player];
-    row.querySelector('[data-part="steps"]').textContent = steps[player];
+    part('name').textContent = names[player];
+    part('detail').textContent = details[player];
+    part('pieces').textContent = pieces[player];
+    part('steps').textContent = steps[player];
+    row.querySelector('.team-steps').hidden = !showSteps;
   }
-  byId('endgame-note').textContent = note;
 }
 
 /** Remove all entries from the move log. */
@@ -244,13 +257,52 @@ export function clearMoveLog() {
 /** Add one move to the log and scroll to it. */
 export function addToMoveLog(player, move) {
   const stone = document.createElement('span');
-  stone.className = `stone ${TEAM_CLASS[player]}`;
+  stone.className = `dot ${TEAM_CLASS[player]}`;
   const item = document.createElement('li');
   item.append(stone, formatMove(move));
   item.classList.toggle('capture', move.captured.length > 0);
   const log = byId('move-log');
   log.append(item);
   log.scrollTop = log.scrollHeight;
+}
+
+/* ------------------------------------------------------------------ */
+/* End of a game                                                       */
+/* ------------------------------------------------------------------ */
+
+/** Drawing shown for each kind of result. */
+const RESULT_ART = { win: 'icon-trophy', loss: 'face-ai', draw: 'icon-shield' };
+const CONFETTI_COLOURS = ['#f7bd26', '#8c2b23', '#1e5b47', '#1b2622', '#ffffff'];
+
+/**
+ * Open the result popup in the middle of the screen.
+ * @param {object} outcome
+ * @param {'win'|'loss'|'draw'} outcome.kind  decides the picture
+ * @param {boolean} outcome.celebrate         true = confetti
+ * @param {string} outcome.title
+ * @param {string} outcome.reason why the game ended
+ * @param {number} outcome.moves
+ */
+export function showResult({ kind, celebrate, title, reason, moves }) {
+  const dialog = byId('result-dialog');
+  dialog.className = `result ${kind}`;
+  byId('result-art').firstElementChild.setAttribute('href', `#${RESULT_ART[kind]}`);
+  byId('result-title').textContent = title;
+  byId('result-reason').textContent = reason;
+  byId('result-moves').textContent = `Moves played: ${moves}`;
+
+  const pieces = Array.from({ length: celebrate ? 70 : 0 }, (_, i) => {
+    const piece = document.createElement('i');
+    piece.style.left = `${Math.random() * 100}%`;
+    piece.style.background = CONFETTI_COLOURS[i % CONFETTI_COLOURS.length];
+    piece.style.animationDelay = `${Math.random() * 1.2}s`;
+    piece.style.animationDuration = `${2 + Math.random() * 1.5}s`;
+    return piece;
+  });
+  byId('confetti').replaceChildren(...pieces);
+
+  dialog.returnValue = '';
+  dialog.showModal();
 }
 
 /* ------------------------------------------------------------------ */

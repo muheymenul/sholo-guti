@@ -22,12 +22,13 @@ export const GRID_SIZE = 5;
 export const POINT_COUNT = 37;
 
 /**
- * Regional option. At a triangle apex the triangle's side does not continue a
- * grid diagonal in a straight line (the line bends). The rules say jumps need
- * three points on ONE straight line, so such jumps are forbidden by default.
- * Set to true only if your region allows e.g. (1,1) -> over (0,2) -> TNR.
+ * Regional rule: captures around the bend at a triangle apex.
+ * The side of a triangle meets a grid diagonal at the apex, but at a slightly
+ * different angle. With true, the two count as one line, for example
+ * TNR -> over (0,2) -> (1,1), and the same in the other direction. Without this,
+ * one opponent piece on the apex could lock most pieces inside the triangle.
  */
-export const ALLOW_APEX_BEND_JUMPS = false;
+export const ALLOW_APEX_BEND_JUMPS = true;
 
 /** Horizontal drawing offsets of the triangle rows, in column units. */
 const NEAR_OFFSET = 2 / 3;
@@ -140,7 +141,7 @@ function buildLines() {
 /** Every straight line of the board; also used by the UI to draw it. */
 export const LINES = Object.freeze(buildLines().map((line) => Object.freeze(line)));
 
-/** The four bent (non-straight) triples at the apexes; see ALLOW_APEX_BEND_JUMPS. */
+/** The four bent lines through the apexes; see ALLOW_APEX_BEND_JUMPS. */
 const APEX_BENDS = [
   ['1,1', '0,2', 'TNR'],
   ['1,3', '0,2', 'TNL'],
@@ -165,6 +166,7 @@ function buildNeighbours() {
 
 /**
  * A jump is three consecutive points of one line, usable in both directions.
+ * The bent lines through the apexes are added if the regional rule allows them.
  * @returns {{over:number, to:number}[][]} JUMPS[from] = list of { over, to }
  */
 function buildJumps() {

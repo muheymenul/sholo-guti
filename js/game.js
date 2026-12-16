@@ -3,13 +3,14 @@
  * pausing and the end of the game. It connects rules.js and ai.js with ui.js.
  */
 
-import { NEIGHBOURS } from './board.js';
+import { AI_INFO } from './ai-info.js';
 import { chooseMove } from './ai.js';
+import { NEIGHBOURS } from './board.js';
 import {
-  BOTTOM, DRAW, EMPTY, TOP, applyMove, buildMoveFromPath, createInitialState, generateMoves,
+  BOTTOM, DRAW, EMPTY, REASON, TOP, applyMove, buildMoveFromPath, createInitialState, generateMoves,
   getNextJumps, getResult, isStepCountingActive, opponentOf,
 } from './rules.js';
-import { addToMoveLog, byId, clearMoveLog, showStatus, showTeams } from './ui.js';
+import { addToMoveLog, byId, clearMoveLog, showResult, showStatus, showTeams } from './ui.js';
 
 /** Speed settings in milliseconds: pause before an AI move, and time per hop. */
 const SPEEDS = {
@@ -21,7 +22,10 @@ const SPEEDS = {
 /** Time guard per AI move, so that a deep search cannot freeze the page. */
 const AI_TIME_LIMIT_MS = 2000;
 
-const SIDE_NAME = { [BOTTOM]: 'Bottom', [TOP]: 'Top' };
+/** Pause between the last move and the result popup, so the move can be seen. */
+const RESULT_DELAY_MS = 800;
+
+const COLOUR = { [BOTTOM]: 'White', [TOP]: 'Black' };
 
 export class Game {
   /**
@@ -30,7 +34,8 @@ export class Game {
    * @param {object[]} settings.players indexed by player (index 0 unused):
    *   { type: 'human' } or { type: 'ai', heuristic: 'H4', depth: 3 }
    * @param {import('./ui.js').BoardView} view
-   * @param {(outcome:{result:object, moves:number, pieces:number[]}) => void} onFinish
+   * @param {(outcome:object) => void} onFinish called when the game is over with
+   *   { result, moves, pieces, kind, celebrate, title, reason }
    */
   constructor(settings, view, onFinish) {
     this.settings = settings;
@@ -88,12 +93,29 @@ export class Game {
 
   /* ----------------------------- turns ----------------------------- */
 
-  /** Player name for messages, e.g. "You (Bottom)" or "H4 AI (Top)". */
+  isHuman(player) {
+    return this.settings.players[player].type === 'human';
+  }
+
+  /** Player name for messages: "You", "AI", "White" or "White AI". */
   nameOf(player) {
-    const { players } = this.settings;
-    const side = SIDE_NAME[player];
-    if (players[player].type === 'ai') return `${players[player].heuristic} AI (${side})`;
-    return players[opponentOf(player)].type === 'ai' ? `You (${side})` : side;
+    const colour = COLOUR[player];
+    const sameKind = this.isHuman(BOTTOM) === this.isHuman(TOP);
+    if (this.isHuman(player)) return sameKind ? colour : 'You';
+    return sameKind ? `${colour} AI` : 'AI';
+  }
+
+  /** Small text below the name: the colour, or the settings of an AI. */
+  detailOf(player) {
+    const { heuristic, depth } = this.settings.players[player];
+    if (heuristic) return `${heuristic} ${AI_INFO[heuristic].nickname}, depth ${depth}`;
+    return this.nameOf(player) === 'You' ? COLOUR[player] : 'Human';
+  }
+
+  /** "Your turn" or "White's turn". */
+  turnText() {
+    const name = this.nameOf(this.state.turn);
+    return name === 'You' ? 'Your turn' : `${name}'s turn`;
   }
 
   /** Check for the end of the game, or let the next player move. */
@@ -109,7 +131,8 @@ export class Game {
   commit(move) {
     const player = this.state.turn;
     applyMove(this.state, move);
-    this.view.setTrail(move.path);
+    // from, jumped point, landing, ... so the trail follows the lines of the board
+    this.view.setTrail(move.path.flatMap((id, i) => (i in move.captured ? [id, move.captured[i]] : [id])));
     addToMoveLog(player, move);
     this.nextTurn();
   }
@@ -120,32 +143,65 @@ export class Game {
     const pieces = counts.slice();
     if (capturedInChain > 0) pieces[opponentOf(turn)] -= capturedInChain;
 
-    let note = ''; // nothing to explain before the endgame
-    if (turn !== 0 && (counts[BOTTOM] === 1 || counts[TOP] === 1)) {
-      note = isStepCountingActive(this.state)
-        ? 'Endgame: each move now counts as a step. The first team to 16 wins.'
-        : 'Endgame: the step count is paused because a capture is possible.';
+    const players = [BOTTOM, TOP];
+    showTeams({
+      names: [null, ...players.map((p) => this.nameOf(p))],
+      details: [null, ...players.map((p) => this.detailOf(p))],
+      pieces,
+      steps,
+      showSteps: counts[BOTTOM] === 1 || counts[TOP] === 1,
+      turn,
+    });
+  }
+
+  /** Hint for the 16-step endgame, or an empty text before the endgame. */
+  endgameHint() {
+    const { counts } = this.state;
+    if (counts[BOTTOM] !== 1 && counts[TOP] !== 1) return '';
+    return isStepCountingActive(this.state)
+      ? 'Last piece: first team to 16 steps wins.'
+      : 'Last piece: steps are paused, a capture is possible.';
+  }
+
+  /** Show the result, first in the status line and then in the popup. */
+  async finish(result) {
+    const { winner } = result;
+    const humanPlays = this.isHuman(BOTTOM) || this.isHuman(TOP);
+    const humanWon = winner !== DRAW && this.isHuman(winner);
+
+    let kind = 'win';
+    let title = `${this.nameOf(winner)} won!`;
+    if (winner === DRAW) {
+      kind = 'draw';
+      title = "It's a draw";
+    } else if (humanWon) {
+      title = `Congratulations! ${title}`;
+    } else if (humanPlays) {
+      kind = 'loss';
+      title = 'The AI won. Try again!';
     }
-    const names = [null, this.nameOf(BOTTOM), this.nameOf(TOP)];
-    showTeams({ names, pieces, steps, turn, note });
-  }
+    const reason = this.explain(result);
 
-  finish(result) {
     this.view.setMarks();
-    const title = result.winner === DRAW ? 'Draw' : `${this.nameOf(result.winner)} won`;
-    showStatus(title, this.explain(result));
-    this.onFinish({ result, moves: this.state.moveCount, pieces: this.state.counts.slice() });
+    showStatus(title, reason);
+    const outcome = {
+      result, kind, title, reason, celebrate: humanWon,
+      moves: this.state.moveCount, pieces: this.state.counts.slice(),
+    };
+    this.onFinish(outcome);
+    if (await this.wait(RESULT_DELAY_MS)) showResult(outcome);
   }
 
-  /** Reason for the end of the game as a sentence. */
+  /** Why the game ended, in a sentence for the player. */
   explain({ winner, reason }) {
-    const moves = `after ${this.state.moveCount} moves`;
-    if (winner === DRAW) return `Nobody won ${moves}, which is the limit.`;
-    const loser = SIDE_NAME[opponentOf(winner)];
+    if (winner === DRAW) return `Nobody won in ${this.state.maxMoves} moves, which is the limit.`;
+    const name = this.nameOf(winner).replace(/^AI$/, 'The AI');
+    const loser = COLOUR[opponentOf(winner)];
     return {
-      'all pieces captured': `All ${loser} pieces were captured ${moves}.`,
-      'no legal moves': `${loser} has no legal move ${moves}.`,
-      '16 endgame steps completed': `${SIDE_NAME[winner]} completed 16 endgame steps first, ${moves}.`,
+      [REASON.ALL_CAPTURED]: `${name} captured all 16 ${loser.toLowerCase()} pieces.`,
+      [REASON.NO_MOVES]:
+        `${loser} is stuck: no ${loser.toLowerCase()} piece can move, and there is no empty point to jump to. A team that cannot move loses.`,
+      [REASON.STEPS]: `${name} completed 16 steps first in the last-piece endgame.`,
     }[reason];
   }
 
@@ -155,7 +211,7 @@ export class Game {
     const { turn } = this.state;
     const { heuristic, depth } = this.settings.players[turn];
     this.view.setMarks();
-    showStatus(`${this.nameOf(turn)} to move`, 'Thinking…');
+    showStatus(`${this.nameOf(turn)} is thinking…`, this.endgameHint());
     if (!(await this.wait(this.speed.think))) return;
 
     const { move } = chooseMove(this.state, {
@@ -179,7 +235,7 @@ export class Game {
     this.waitingForHuman = true;
     this.path = [];
     this.view.setMarks({ movable: this.movable });
-    showStatus(`${this.nameOf(this.state.turn)} to move`, 'Choose a piece with a yellow ring.');
+    showStatus(this.turnText(), this.endgameHint() || 'Tap a piece with a yellow ring.');
   }
 
   /** A point of the board was clicked. */
@@ -189,7 +245,7 @@ export class Game {
     if (jump) {
       this.jump(jump);
     } else if (this.path.length > 1) {
-      showStatus('Chain capture', 'Only the piece that jumped can continue. Choose a marked point or end your turn.');
+      showStatus('Jump again?', 'Only this piece can continue. Tap a ringed dot or end your turn.');
     } else if (this.path.length === 1 && this.stepsFrom(this.path[0]).includes(id)) {
       this.view.movePiece(this.path[0], id);
       this.path.push(id);
@@ -212,8 +268,8 @@ export class Game {
     const jumps = getNextJumps(this.state, this.path);
     this.view.setMarks({ movable: this.movable, selected: id, steps: this.stepsFrom(id), jumps });
     showStatus(
-      `${this.nameOf(this.state.turn)} to move`,
-      jumps.length > 0 ? 'Dot: move. Dot in a ring: capture the crossed piece.' : 'Choose a yellow dot.',
+      this.turnText(),
+      jumps.length > 0 ? 'Tap the ringed dot to capture the crossed piece.' : 'Tap a yellow dot to move there.',
     );
   }
 
@@ -229,7 +285,7 @@ export class Game {
     this.updateTeams(this.state.turn, this.path.length - 1);
     this.view.setMarks({ selected: to, jumps });
     byId('end-turn').hidden = false;
-    showStatus('Chain capture', 'Jump again with the same piece, or end your turn here.');
+    showStatus('Jump again?', 'Tap a ringed dot to capture more, or end your turn.');
   }
 
   /** Turn the chosen points into a move. Also called by the "End turn" button. */
